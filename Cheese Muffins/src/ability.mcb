@@ -1704,7 +1704,11 @@ dir president {
             REPEAT (1,4) as i {
                 execute at @s if score @s universalAbility.MoveTrigger<%i%> matches 1.. run {
                     scoreboard players reset @s universalAbility.MoveTrigger<%i%>
-                    execute if score @s universalAbility.ToggleState matches 1 unless score @s universalAbility.ToggleDelay matches 1.. run function ability:president/moves/<%i%>/variation
+                    execute if score @s universalAbility.ToggleState matches 1 unless score @s universalAbility.ToggleDelay matches 1.. run {
+                        # run either of them. shouldn't cause lag because either or exists
+                        function ability:president/moves/<%i%>/variation
+                        function ability:president/moves/<%i%>/root
+                    }
                 }
             }
 
@@ -1740,6 +1744,8 @@ dir president {
         # General #
         scoreboard objectives add abilityPresident.PocketID dummy
         scoreboard objectives add abilityPresident.PassiveEndure dummy
+        scoreboard objectives add abilityPresident.KidnapLeap dummy
+        scoreboard objectives add abilityPresident.KidnapGravity dummy
 
         
 
@@ -1772,6 +1778,169 @@ dir president {
 
     function active {
         function ability:president/hotbar/main
+    }
+
+    dir moves {
+        function setup {
+            # function ability:president/moves/setup {arguments:{rig:"president",animation:"kidnap"}}
+            data remove storage minecraft:ability president.setup
+            $data modify storage minecraft:ability president.setup merge value $(arguments)
+            execute unless data storage minecraft:ability president.setup.rig run data modify storage minecraft:ability president.setup.rig set value "president"
+
+            execute rotated ~ 0 run function aj:president/summon {args:{}}
+
+            execute store result storage minecraft:ability president.setup.id int 1 run scoreboard players get @s universalAbility.ID
+            execute store result storage minecraft:ability president.setup.skin_id int 1 run scoreboard players get @s universalAbility.EquippedSkinID
+            block { with storage minecraft:ability president.setup
+                $execute as @n[type=minecraft:item_display,tag=aj.$(rig).root] unless score @s universalAbility.ID matches 1.. run block { with storage minecraft:ability president.setup
+                    $scoreboard players set @s universalAbility.ID $(id)
+                    $scoreboard players set @s universalAbility.EquippedSkinID $(skin_id)
+                    function ability:president/skin_index with storage minecraft:ability president.setup
+                    $function universal:ability/play/animation {arguments:{rig:"$(rig)",animation:"$(animation)",style:"play",objective:"universalAbility.ID",force_skin:1b}}
+                }
+            }
+            data remove storage minecraft:ability president.setup
+
+            visibility disable @s @a ignore_perspective render_passengers
+            function universal:ability/control/mount/player {arguments:{mount_tag:"aj.president.root",user_tag:"abilityPresident.User"}}
+            function universal:ability/control/visibility {arguments:{target_tag:"aj.president.root",state:"disable",perspective:"inline_perspective",mounted:"hide_passengers"}}
+        }
+
+        dir 1 {
+            function variation {
+                execute unless predicate universal:flags/sneaking run function ability:president/moves/1/kidnap/root
+                execute if predicate universal:flags/sneaking run function ability:president/moves/1/self_kidnap/root
+            }
+
+            dir kidnap {
+                function root {
+                    execute if score @s universalAbility.MoveCooldown1 matches 1.. run function universal:error_messages/setup {id:1}
+                    execute if entity @s[tag=universalAbility.Animating] run function universal:error_messages/setup {id:2}
+                    function universal:error_messages/constant
+
+                    scoreboard players set @s universalAbility.HotbarSlot 1
+                    execute unless score @s universalError.FailReturn matches 1 run function ability:president/moves/1/kidnap/pass
+                    execute if score @s universalError.FailReturn matches 1 run function universal:error_messages/fail {move:1,name:"Kidnap"}
+                }
+
+                function pass {
+                    # setup
+                    function ability:president/moves/setup {arguments:{rig:"president",animation:"kidnap"}}
+
+                    # restraints
+                    function universal:ability/restraint/cooldown {arguments:{ability_name:"President",split_name:"Kidnap",split_path:1,move:1}}
+                    function universal:ability/restraint/cancelable {move:1}
+                    tag @s add universalAbility.Animating
+
+                    # specific
+                    function universal:ability/control/pair {arguments:{target:"type=minecraft:item_display,tag=aj.president.locator.mount"}}
+                    function universal:ability/control/mount/rig {arguments:{mount_tag:"aj.president.locator.mount"}}
+                    function universal:attribute/grant {type:"minecraft:movement_speed",path:"ability:generic",strength:-1,operation:"add_multiplied_base"}
+                    function universal:attribute/grant {type:"minecraft:jump_strength",path:"ability:generic",strength:-1,operation:"add_multiplied_base"}
+                }
+
+                dir leap {
+                    function main {
+                        execute store result storage minecraft:ability president.kidnap.endure int 1 run scoreboard players get @s abilityPresident.PassiveEndure
+                        block { with storage minecraft:ability president.kidnap
+                            $scoreboard players set .speed_bonus abilityPresident.KidnapLeap $(endure)
+                            function universal:math/multiply {value:4,score:".speed_bonus",objective:"abilityPresident.KidnapLeap"}
+
+                            scoreboard players set .speed abilityPresident.KidnapLeap 50
+                            scoreboard players operation .speed abilityPresident.KidnapLeap += .speed_bonus abilityPresident.KidnapLeap
+                            
+                            execute store result storage minecraft:ability president.kidnap.speed double 0.001 run scoreboard players get .speed abilityPresident.KidnapLeap
+                        }
+                        function ability:president/moves/1/kidnap/leap/recursive with storage minecraft:ability president.kidnap 
+                        scoreboard players reset .distance abilityPresident.KidnapLeap
+                        tag @s remove abilityPresident.KidnapGravityCorrected
+                    }
+
+                    function recursive {
+                        scoreboard players add .distance abilityPresident.KidnapLeap 1
+
+                        # if = not solid (air / pass-through)
+                        # unless = solid block
+
+                        execute if block ^ ^-0.1 ^ #ability:president/kidnap_leap run {
+                            # not solid ground
+                            scoreboard players add @s abilityPresident.KidnapGravity 1
+
+                            # max grav
+                            execute if score @s abilityPresident.KidnapGravity matches 250.. run {
+                                scoreboard players set @s abilityPresident.KidnapGravity 250
+                            }
+
+                            scoreboard players operation .Math abilityPresident.KidnapGravity = @s abilityPresident.KidnapGravity
+                            scoreboard players operation .Math abilityPresident.KidnapGravity *= @s abilityPresident.KidnapGravity
+
+                            execute store result storage minecraft:ability president.kidnap.fall double 0.00025 run scoreboard players get .Math abilityPresident.KidnapGravity
+                            block { with storage minecraft:ability president.kidnap
+                                $execute positioned ^ ^-$(fall) ^ run {
+                                    execute if block ~ ~ ~ #ability:president/kidnap_leap run tp @s ^ ^ ^
+                                    execute unless block ~ ~ ~ #ability:president/kidnap_leap unless entity @s[tag=abilityPresident.KidnapGravityCorrected] run function ability:president/moves/1/kidnap/leap/y_correct
+                                }
+                            }
+                            data remove storage minecraft:ability president.kidnap.fall
+                        } else execute unless entity @s[tag=abilityPresident.StopMovement] run {
+                            # solid ground
+                            execute if block ^ ^ ^0.5 #ability:president/kidnap_leap if block ^ ^1 ^0.5 #ability:president/kidnap_leap run {
+                                tp @s ^ ^ ^
+                            } else execute unless block ^ ^ ^0.5 #ability:president/kidnap_leap if block ^ ^1 ^0.5 #ability:president/kidnap_leap unless entity @s[tag=abilityPresident.KidnapGravityCorrected] positioned ^ ^ ^0.5 run {
+                                function ability:president/moves/1/kidnap/leap/y_correct
+                            } else execute unless block ^ ^ ^0.5 #ability:president/kidnap_leap unless block ^ ^1 ^0.5 #ability:president/kidnap_leap run {
+                                function ability:president/moves/1/kidnap/leap/end
+                            }
+
+                            # reset gravity when ground is hit
+                            scoreboard players reset @s abilityPresident.KidnapGravity
+                        }
+                        $execute if score .distance abilityPresident.KidnapLeap matches ..7 positioned ^ ^ ^$(speed) rotated ~ ~ unless entity @s[tag=abilityPresident.KidnapWall] run function ability:president/moves/1/kidnap/leap/recursive with storage minecraft:ability president.kidnap
+                    }
+
+                    function y_correct {
+                        execute if block ~ ~ ~ #ability:president/kidnap_leap run {
+                            tp @s ~ ~ ~
+                            tag @s add abilityPresident.KidnapGravityCorrected
+                        }
+                        execute unless block ~ ~ ~ #ability:president/kidnap_leap positioned ~ ~0.01 ~ run function ability:president/moves/1/kidnap/leap/y_correct
+                    }
+
+                    function end {
+                        tag @s add abilityPresident.KidnapWall
+                    }
+                }
+
+                function adjust {
+                    execute store result storage minecraft:ability president.kidnap.id int 1 run scoreboard players get @s universalAbility.ID
+                    block { with storage minecraft:ability president.kidnap
+                        $execute as @p[tag=abilityPresident.User,scores={universalAbility.ID=$(id)}] at @n[type=minecraft:item_display,tag=aj.president.root,scores={universalAbility.ID=$(id)}] run block { with storage minecraft:ability president.kidnap
+                            ride @s dismount
+                            tp @s ~ ~ ~
+                        }
+                    }
+                }
+            }
+        }
+
+        dir reset {
+            function all {
+                function universal:ability/control/as_player {arguments:{user_tag:"abilityPresident.User",output:"function ability:president/moves/reset/player"}}
+                function ability:president/moves/reset/rig
+            }
+
+            function rig {
+                function aj:president/remove/all
+            }
+
+            function player {
+                visibility enable @s @a
+                function universal:attribute/revoke {type:"minecraft:movement_speed",path:"ability:generic"}
+                function universal:attribute/revoke {type:"minecraft:jump_strength",path:"ability:generic"}
+                function universal:ability/revoke/cancelable {player:"abilityPresident.User"}
+                tag @s remove universalAbility.Animating
+            }
+        }
     }
 
     dir hotbar {
