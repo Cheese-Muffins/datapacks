@@ -1,4 +1,3 @@
 # Generated with MC-Build
 
-$execute if data storage minecraft:ui generate.purchase.player.p$(player_id){ability_id:$(ability_id),product_name:"$(product_name)"} run function ui:purchase/zzz/24
-execute unless entity @s[tag=uiPurchase.SameProduct] run function ui:purchase/zzz/25
+$data modify storage minecraft:ui generate.purchase.price_lore append value [{"text":"Creator: ","italic":false,"color":"gray"},{"text":"$(credit_creator)","italic":false,"color":"#6190FF"}]

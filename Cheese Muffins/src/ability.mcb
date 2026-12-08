@@ -1637,8 +1637,8 @@ dir the_world {
 
     dir toggle {
         function on {
-            execute unless entity @s[tag=skinTheWorldShadow.User] run function universal:ability/play/sfx {sfx:"minecraft:ability.the_world.toggle.spawn",selector:"@a",volume:1,objective:"universalAbility.ID"}
-            execute if entity @s[tag=skinTheWorldShadow.User] run function universal:ability/play/sfx {sfx:"minecraft:ability.the_world.toggle.spawn",selector:"@a",volume:1,objective:"universalAbility.ID"}
+            execute unless entity @s[tag=skinTheWorldShadow.User] run function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.the_world.toggle.spawn",selector:"@a"}}
+            execute if entity @s[tag=skinTheWorldShadow.User] run function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.the_world.toggle.spawn",selector:"@a"}}
             execute rotated ~ 0 run function aj:the_world/summon {args:{}}
             
             execute store result storage minecraft:ability the_world.toggle.id int 1 run scoreboard players get @s universalAbility.ID
@@ -1666,7 +1666,7 @@ dir the_world {
             execute store result storage minecraft:ability the_world.id int 1 run scoreboard players get @s universalAbility.ID
             block { with storage minecraft:ability the_world
                 $execute as @n[type=minecraft:item_display,tag=aj.the_world.root,scores={universalAbility.ID=$(id)}] at @s run {
-                    function universal:ability/play/sfx {sfx:"minecraft:ability.the_world.toggle.withdraw",selector:"@a",volume:1,objective:"universalAbility.ID"}
+                    function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.the_world.toggle.withdraw",selector:"@a"}}
                     function aj:the_world/remove/this
                 }
             }
@@ -1698,9 +1698,141 @@ dir the_world {
 }
 
 dir president {
+    dir tick {
+        function main {
+            execute if score @s universalAbility.ToggleState matches 1 run function ability:president/active
+            REPEAT (1,4) as i {
+                execute at @s if score @s universalAbility.MoveTrigger<%i%> matches 1.. run {
+                    scoreboard players reset @s universalAbility.MoveTrigger<%i%>
+                    execute if score @s universalAbility.ToggleState matches 1 unless score @s universalAbility.ToggleDelay matches 1.. run function ability:president/moves/<%i%>/variation
+                }
+            }
+
+            execute unless entity @s[scores={universalAbility.MoveCooldown1=0,universalAbility.MoveCooldown2=0,universalAbility.MoveCooldown3=0,universalAbility.MoveCooldown4=0,universalAbility.ErrorLogDelay=0,universalAbility.ToggleDelay=0}] unless entity @s[tag=traitIndex.TimeLocked] run {
+                REPEAT (1,4) as i {
+                    execute if score @s universalAbility.MoveCooldown<%i%> matches 1.. run scoreboard players remove @s universalAbility.MoveCooldown<%i%> 1
+                }
+
+                execute if score @s universalAbility.ToggleDelay matches 1.. run scoreboard players remove @s universalAbility.ToggleDelay 1
+                execute if score @s universalAbility.ErrorLogDelay matches 1.. run scoreboard players remove @s universalAbility.ErrorLogDelay 1
+            }
+        }
+
+        dir scenario {
+            # function core {
+            #     execute if score @s abilityYuji.NaturalTalentBuff matches 1.. run function ability:president/tick/scenario/natural_talent
+
+            #     execute unless entity @s[scores={abilityYuji.NaturalTalentBuff=1..}] run tag @s remove scenarioTick.AbilityYuji
+            # }
+
+            # function natural_talent {
+            #     scoreboard players remove @s abilityYuji.NaturalTalentBuff 1
+            #     execute if score @s abilityYuji.NaturalTalentBuff matches 0 run {
+            #         function universal:attribute/revoke {type:"minecraft:movement_speed",path:"ability:yuji.natural_talent"}
+            #         function universal:attribute/revoke {type:"minecraft:jump_strength",path:"ability:yuji.natural_talent"}
+            #         scoreboard players reset @s abilityYuji.NaturalTalentBuff
+            #     }
+            # }
+        }
+    }
+
     function install {
-        scoreboard objectives add abilityPresident.DiscoveredInteractions dummy
-        scoreboard objectives add abilityPresident.UnlockedSkins dummy
+        # General #
+        scoreboard objectives add abilityPresident.PocketID dummy
+        scoreboard objectives add abilityPresident.PassiveEndure dummy
+
+        
+
+        # Move 1 #
+            # Kidnap #
+            function universal:ability/setup/cooldown/10x {name:"President_Kidnap",storage:"president",path:"1a",move:1,cooldown:1}
+            function universal:ability/setup/variables {ability:"president",name:"kidnap",variables:{}}
+            # Self Kidnap #
+            function universal:ability/setup/cooldown/10x {name:"President_SelfKidnap",storage:"president",path:"1b",move:1,cooldown:1}
+            function universal:ability/setup/variables {ability:"president",name:"self_kidnap",variables:{}}
+        
+        # Move 2 #
+            # Shake Key #
+            function universal:ability/setup/cooldown/10x {name:"President_ShakeKey",storage:"president",path:"2a",move:2,cooldown:1}
+            function universal:ability/setup/variables {ability:"president",name:"shake_key",variables:{}}
+            # Refreshments #
+            function universal:ability/setup/cooldown/10x {name:"President_Refreshments",storage:"president",path:"2b",move:2,cooldown:1}
+            function universal:ability/setup/variables {ability:"president",name:"refreshments",variables:{}}
+
+        # Move 3 #
+            # Harden #
+            function universal:ability/setup/cooldown/10x {name:"President",storage:"president",path:"3a",move:3,cooldown:1}
+            function universal:ability/setup/variables {ability:"president",name:"harden",variables:{}}
+
+        # Move 4 #
+            # Eviction #
+            function universal:ability/setup/cooldown/10x {name:"President",storage:"president",path:"4a",move:4,cooldown:1}
+            function universal:ability/setup/variables {ability:"president",name:"eviction",variables:{}}
+    }
+
+    function active {
+        function ability:president/hotbar/main
+    }
+
+    dir hotbar {
+        function main {
+            function ability:president/hotbar/meter with storage minecraft:ability president.awakening
+
+            REPEAT (1,4) as i {
+                execute if score @s universalAbility.MoveCooldown<%i%> matches 1.. run {
+                    execute unless score @s universalAbility.MoveSplit<%i%> matches 2 run function ability:president/hotbar/progress with storage minecraft:ability president.cooldown.move<%i%>a
+                    execute if score @s universalAbility.MoveSplit<%i%> matches 2 run function ability:president/hotbar/progress with storage minecraft:ability president.cooldown.move<%i%>b
+                }
+                execute unless score @s universalAbility.MoveCooldown<%i%> matches 1.. run data modify storage minecraft:ability president.hotbar.move<%i%> set value "u08B3"
+            }
+
+            function ability:president/hotbar/endure
+            REPEAT (1,4) as i {
+                execute if score @s universalAbility.HotbarSlot matches <%i%> run {
+                    function universal:hotbar/time {ability:"president",slot:<%i%>}
+                }
+            }
+
+            block { with storage minecraft:ability president.hotbar
+                $title @s actionbar [{"text":"\uF85F\u08B4"},{"text":"\uF850$(endure)","color":"yellow"},{"text":"\uF873\u08A0\uF85F"},{"text":"\uF867\$(move1)"},{"text":"\uF863\$(move2)"},{"text":"\uF863\$(move3)"},{"text":"\uF863\$(move4)"},{"text":"\uF863\u08A1"},{"text":"\uF86C\u01A0"},{"text":"\uF84A$(time)","color":"yellow"}]
+            }
+        }
+
+        function endure {
+            execute unless score @s abilityPresident.PassiveEndure matches 1.. run scoreboard players set @s abilityPresident.PassiveEndure 0
+            execute store result storage minecraft:ability president.hotbar.endure_string int 1 run scoreboard players get @s abilityPresident.PassiveEndure
+            block { with storage minecraft:ability president.hotbar
+                $execute if score @s abilityPresident.PassiveEndure matches 10..99 run data merge storage minecraft:ability {president:{hotbar:{endure:"$(endure_string)"}}}
+                $execute if score @s abilityPresident.PassiveEndure matches 0..9 run data merge storage minecraft:ability {president:{hotbar:{endure:"0$(endure_string)"}}}
+            }
+        }
+
+        function progress {
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(10a)..$(11) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08A3"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(9a)..$(10b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08A4"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(8a)..$(9b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08A5"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(7a)..$(8b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08A6"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(6a)..$(7b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08A7"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(5a)..$(6b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08A8"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(4a)..$(5b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08A9"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(3a)..$(4b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08B0"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(2a)..$(3b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08B1"
+            $execute if score @s universalAbility.MoveCooldown$(slot) matches $(1)..$(2b) run data modify storage minecraft:ability president.hotbar.move$(slot) set value "u08B2"
+        }
+    }
+
+    dir toggle {
+        function on {
+            function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.president.toggle_on",selector:"@s"}}
+            scoreboard players set @s universalAbility.ToggleDelay 10
+        }
+
+        function off {
+            title @s actionbar ""
+            function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.president.toggle_off",selector:"@s"}}
+
+            scoreboard players set @s universalAbility.ToggleDelay 10
+        }
     }
 }
 
@@ -1825,7 +1957,7 @@ dir shrinkray {
                     execute unless score @s universalAbility.EquippedSkinID matches 2 run function ability:shrinkray/moves/setup {rig:"shrinkray",animation:'shoot'}
                     execute if score @s universalAbility.EquippedSkinID matches 2 run {
                         function ability:shrinkray/moves/setup {rig:"shrinkray",animation:'shoot_gabi'}
-                        function universal:ability/play/sfx {sfx:"minecraft:ability.shrinkray.shoot.gabi.windup",selector:"@a",volume:1,objective:"universalAbility.ID"}
+                        function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.shrinkray.shoot.gabi.windup",selector:"@a"}}
                     }
                     
                     # restraints
@@ -1849,7 +1981,7 @@ dir shrinkray {
                     data modify storage minecraft:ability shrinkray.beam.animation set value "shoot"
                     execute if score @s universalAbility.EquippedSkinID matches 2 run {
                         data modify storage minecraft:ability shrinkray.beam.animation set value "shoot_gabi"
-                        function universal:ability/play/sfx {sfx:"minecraft:ability.shrinkray.shoot.gabi.chain",selector:"@a",volume:1,objective:"universalAbility.ID"}
+                        function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.shrinkray.shoot.gabi.chain",selector:"@a"}}
                     }
                     block { with storage minecraft:ability shrinkray.beam
                         $execute as @n[type=minecraft:item_display,tag=aj.shrinkray.root,scores={universalAbility.ID=$(id)}] at @s run function universal:ability/play/animation {arguments:{rig:"shrinkray",animation:"$(animation)",objective:"universalAbility.ID",style:"tween",tweened_frame:7,tween_duration:1,interrupt_viewmodel:1b}}
@@ -1867,8 +1999,8 @@ dir shrinkray {
 
             function create {
                 # skin voiceline?
-                execute unless score @s universalAbility.EquippedSkinID matches 2 run function universal:ability/play/sfx {sfx:"minecraft:ability.shrinkray.shoot.fire",selector:"@a",volume:1,objective:"universalAbility.ID"}
-                execute if score @s universalAbility.EquippedSkinID matches 2 run function universal:ability/play/sfx {sfx:"minecraft:ability.shrinkray.shoot.gabi.fire",selector:"@a",volume:1,objective:"universalAbility.ID"}
+                execute unless score @s universalAbility.EquippedSkinID matches 2 run function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.shrinkray.shoot.fire",selector:"@a"}}
+                execute if score @s universalAbility.EquippedSkinID matches 2 run function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.shrinkray.shoot.gabi.fire",selector:"@a"}}
 
                 execute if score @s abilityShrinkray.BeamMode matches 1 run data merge storage minecraft:ability {shrinkray:{beam:{type:"shrink",check_size:1}}}
                 execute if score @s abilityShrinkray.BeamMode matches 2 run data merge storage minecraft:ability {shrinkray:{beam:{type:"grow",check_size:2}}}
@@ -2009,8 +2141,8 @@ dir shrinkray {
                         }
                         tag @s remove temp
                     }
-                    execute unless score @s universalAbility.EquippedSkinID matches 2 run function universal:ability/play/sfx {sfx:"minecraft:ability.shrinkray.shoot.fire",selector:"@a",volume:1,objective:"universalAbility.ID"}
-                    execute if score @s universalAbility.EquippedSkinID matches 2 run function universal:ability/play/sfx {sfx:"minecraft:ability.shrinkray.shoot.gabi.fire",selector:"@a",volume:1,objective:"universalAbility.ID"}
+                    execute unless score @s universalAbility.EquippedSkinID matches 2 run function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.shrinkray.shoot.fire",selector:"@a"}}
+                    execute if score @s universalAbility.EquippedSkinID matches 2 run function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.shrinkray.shoot.gabi.fire",selector:"@a"}}
                     data remove storage minecraft:ability shrinkray.toggle
                 }
                 tag @s add abilityShrinkray.ToggleLimit
@@ -2099,13 +2231,13 @@ dir shrinkray {
     dir toggle {
         function on {
             execute unless score @s abilityShrinkray.PassiveAmmoValue matches 0.. run scoreboard players set @s abilityShrinkray.PassiveAmmoValue 6
-            function universal:ability/play/sfx {sfx:"minecraft:ability.shrinkray.toggle_on",selector:"@s",volume:1,objective:"universalAbility.ID"}
+            function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.shrinkray.toggle_on",selector:"@s"}}
             scoreboard players set @s universalAbility.ToggleDelay 10
         }
 
         function off {
             title @s actionbar ""
-            function universal:ability/play/sfx {sfx:"minecraft:ability.shrinkray.toggle_off",selector:"@s",volume:1,objective:"universalAbility.ID"}
+            function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.shrinkray.toggle_off",selector:"@s"}}
 
             scoreboard players set @s universalAbility.ToggleDelay 10
         }
@@ -2351,6 +2483,42 @@ dir generate {
                     ownership_tag:"abilityPresident.Ownership",\
                     equipped_tag:"abilityPresident.User",\
                     bypass:"JoeBingleBarf"\
+                },\
+                skin1:{\
+                    type:"skin",\
+                    name:[{"text":"Od Lagna","italic":false,"color":"#66bdff"}],\
+                    subtext:"The Corridor of Memories",\
+                    model:"minecraft:interactables/ability/president/skin_od_lagna",\
+                    rarity:3,\
+                    ownership_tag:"skinPresidentOdLagna.Ownership",\
+                    equipped_tag:"skinPresidentOdLagna.User",\
+                    advancements:{\
+                        request1:{path:"minecraft:nether/get_wither_skull",name:"Spooky Scary Skeleton",line:"[-1]"}\
+                    }\
+                },\
+                skin2:{\
+                    type:"skin",\
+                    name:[{"text":"The Lab","italic":false,"color":"#4d88ff"}],\
+                    subtext:"Hey Everyone! Dan here, from The Diamond Minecart!",\
+                    model:"minecraft:interactables/ability/president/skin_lab",\
+                    rarity:4,\
+                    ownership_tag:"skinPresidentLab.Ownership",\
+                    equipped_tag:"skinPresidentLab.User",\
+                    advancements:{\
+                        request1:{path:"minecraft:nether/get_wither_skull",name:"Spooky Scary Skeleton",line:"[-1]"}\
+                    }\
+                },\
+                skin3:{\
+                    type:"skin",\
+                    name:[{"text":"H","italic":false,"color":"#ffef0f"},{"text":"y","italic":false,"color":"#ffad15"},{"text":"l","italic":false,"color":"#ff6a1a"},{"text":"o","italic":false,"color":"#ff6a1a"},{"text":"c","italic":false,"color":"#ff421a"},{"text":"h","italic":false,"color":"#ff1a1a"}],\
+                    subtext:"Prelude to Apotheosis",\
+                    model:"minecraft:interactables/ability/president/skin_hyloch",\
+                    rarity:5,\
+                    ownership_tag:"skinPresidentHyloch.Ownership",\
+                    equipped_tag:"skinPresidentHyloch.User",\
+                    advancements:{\
+                        request1:{path:"minecraft:nether/get_wither_skull",name:"Spooky Scary Skeleton",line:"[-1]"}\
+                    }\
                 }\
             }\
         }}}
@@ -2373,7 +2541,10 @@ dir generate {
                     model:"minecraft:interactables/ability/avatar/default_skin",\
                     ownership_tag:"abilityAvatar.Ownership",\
                     equipped_tag:"abilityAvatar.User",\
-                    bypass:"35ShadowGames"\
+                    bypass:"35ShadowGames",\
+                    credit:{\
+                        tooltip:"Turtleman2370"\
+                    }\
                 }\
             }\
         }}}
@@ -2445,7 +2616,8 @@ dir generate {
                     hint:[[{"text":"Enough ","italic":false,"color":"gray"},{"text":"sharpened","italic":false,"color":"white"},{"text":" points can","italic":false,"color":"gray"}],[{"text":"become ","italic":false,"color":"gray"},{"text":"walls.","italic":false,"color":"#f1bdff"}]],\
                     name:[{"text":"K","italic":false,"color":"#e61700"},{"text":"n","italic":false,"color":"#e82009"},{"text":"i","italic":false,"color":"#eb2813"},{"text":"f","italic":false,"color":"#ed311c"},{"text":"e","italic":false,"color":"#ef3925"},{"text":" ","italic":false,"color":"#f1422e"},{"text":"P","italic":false,"color":"#f44a38"},{"text":"r","italic":false,"color":"#f65341"},{"text":"i","italic":false,"color":"#f85b4a"},{"text":"s","italic":false,"color":"#fa6453"},{"text":"o","italic":false,"color":"#fd6c5d"},{"text":"n","italic":false,"color":"#ff7566"}],\
                     description:[[{"text":"Prepare to ","italic":false,"color":"gray"},{"text":"ensnare","italic":false,"color":"#ebb3ff"},{"text":" an entity in ","italic":false,"color":"gray"},{"text":"stopped","italic":false,"color":"#6bbfff"}],[{"text":"time","italic":false,"color":"#6bbfff"},{"text":" with at least ","italic":false,"color":"gray"},{"text":"16 knives.","italic":false,"color":"#ffbe4d"},{"text":" When ","italic":false,"color":"gray"},{"text":"time","italic":false,"color":"#6bbfff"}],[{"text":"resumes","italic":false,"color":"#6bbfff"},{"text":" watch them get ","italic":false,"color":"gray"},{"text":"impaled","italic":false,"color":"#ff2929"},{"text":" from all","italic":false,"color":"gray"}],[{"text":"different angles leaving some ","italic":false,"color":"gray"},{"text":"lingering","italic":false,"color":"#66ffe0"}],[{"text":"traits","italic":false,"color":"#66ffe0"},{"text":" for ","italic":false,"color":"gray"},{"text":"10s.","italic":false,"color":"#ffbe4d"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" Damage: ","italic":false,"color":"gray"},{"text":"15","italic":false,"color":"#20c200"}],[{"text":"> ","italic":false,"color":"#5c5c5c"},{"text":"Trait(s):","italic":false,"color":"gray"},{"text":" ","italic":false,"color":"gray"},{"text":"Bleed I","italic":false,"color":"#c20000"}]],\
-                    required_tag:"abilityTheWorld.SecretInteractionKnifePrison"\
+                    required_tag:"abilityTheWorld.SecretInteractionKnifePrison",\
+                    advancement:"server:ability/shrinkray/interaction_staircase"\
                 },\
                 interaction2:{\
                     hint:[[{"text":"Enough ","italic":false,"color":"gray"},{"text":"sharpened","italic":false,"color":"white"},{"text":" points can","italic":false,"color":"gray"}],[{"text":"become ","italic":false,"color":"gray"},{"text":"walls.","italic":false,"color":"#f1bdff"}]],\
@@ -2703,7 +2875,11 @@ dir generate {
                         request1:{path:"minecraft:nether/obtain_blaze_rod",name:"Into Fire",line:"[-1]"},\
                         request2:{path:"minecraft:adventure/summon_iron_golem",name:"Hired Help",line:""}\
                     },\
-                    bypass:"_BigCheese_"\
+                    bypass:"_BigCheese_",\
+                    credit:{\
+                        model:"Turtleman2370",\
+                        tooltip:"Turtleman2370"\
+                    }\
                 },\
                 skin1:{\
                     type:"skin",\

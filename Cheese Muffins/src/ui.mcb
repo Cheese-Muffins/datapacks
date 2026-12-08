@@ -335,12 +335,12 @@ dir ability {
 
             function ability {
                 $data modify storage ui mask set value [\
-                    {Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(ability_model)","minecraft:tooltip_style":"minecraft:$(ability_path)","minecraft:item_name":$(ability_name),"minecraft:lore":$(ability_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,ability_shortcut:1b,destination:"overview"}}}},\
+                    {Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(ability_model)","minecraft:tooltip_style":"minecraft:$(ability_path)/default","minecraft:item_name":$(ability_name),"minecraft:lore":$(ability_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,ability_shortcut:1b,destination:"overview"}}}},\
                     {Slot:9b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"Config M","italic":false,"color":"yellow"},{"text":"e","italic":false,"color":"yellow"},{"text":"n","italic":false,"color":"#b0b0b0"},{"text":"u","italic":false,"color":"#ff57f9"}],"minecraft:lore":[[{"text":"Customize various ","italic":false,"color":"gray"},{"text":"behaviors","italic":false,"color":"yellow"}],[{"text":"of the ","italic":false,"color":"gray"},{"text":"A","italic":false,"color":"red"},{"text":"bi","italic":false,"color":"gold"},{"text":"li","italic":false,"color":"yellow"},{"text":"ty","italic":false,"color":"green"},{"text":" T","italic":false,"color":"blue"},{"text":"om","italic":false,"color":"light_purple"},{"text":"e","italic":false,"color":"dark_purple"}],"",["",{"text":"Click","italic":false,"color":"blue"},{"text":" for ","italic":false,"color":"gray"},{"text":"Generic","italic":false,"color":"green"},{"text":" access","italic":false,"color":"gray"}],["",{"text":"Shift-Click","italic":false,"color":"blue"},{"text":" with ","italic":false,"color":"gray"},{"text":"OP","italic":false,"color":"yellow"},{"text":" for ","italic":false,"color":"gray"},{"text":"A","italic":false,"color":"red"},{"text":"d","italic":false,"color":"#ff802b"},{"text":"mi","italic":false,"color":"gold"},{"text":"ni","italic":false,"color":"yellow"},{"text":"st","italic":false,"color":"green"},{"text":"ra","italic":false,"color":"blue"},{"text":"to","italic":false,"color":"light_purple"},{"text":"r","italic":false,"color":"dark_purple"},{"text":" access","italic":false,"color":"gray"}]],"minecraft:custom_data":{ui_item:{enhanced_button:1b,settings_button:1b}}}},\
                     {Slot:10b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"I","italic":false,"color":"#d60000"},{"text":"n","italic":false,"color":"#d90606"},{"text":"f","italic":false,"color":"#db0c0c"},{"text":"o","italic":false,"color":"#de1111"},{"text":"r","italic":false,"color":"#e01717"},{"text":"m","italic":false,"color":"#e31d1d"},{"text":"a","italic":false,"color":"#e52323"},{"text":"t","italic":false,"color":"#e82828"},{"text":"i","italic":false,"color":"#eb2e2e"},{"text":"o","italic":false,"color":"#ed3434"},{"text":"n","italic":false,"color":"#f03a3a"},{"text":" ","italic":false,"color":"#f23f3f"},{"text":"G","italic":false,"color":"#f54545"},{"text":"u","italic":false,"color":"#f74b4b"},{"text":"i","italic":false,"color":"#fa5151"},{"text":"d","italic":false,"color":"#fc5656"},{"text":"e","italic":false,"color":"#ff5c5c"}],"minecraft:lore":[[{"text":"Explanations on ","italic":false,"color":"gray"},{"text":"specific conditions","italic":false,"color":"#ffb057"}],[{"text":"derived from ","italic":false,"color":"gray"},{"text":"abilities","italic":false,"color":"#e629ff"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" ","italic":false,"color":"gray"},{"text":"Traits","italic":false,"color":"#6bd1c0"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" ","italic":false,"color":"gray"},{"text":"Tokens / Stacks","italic":false,"color":"#8adcff"}],[{"text":"> ","italic":false,"color":"#5c5c5c"},{"text":"Canceling","italic":false,"color":"#d10049"}],[{"text":"> ","italic":false,"color":"#5c5c5c"},{"text":"Combat Logging","italic":false,"color":"#e66565"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/menu/same"}}}},\
-                    {Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(ability_path)","minecraft:item_name":[{"text":"P","italic":false,"color":"#b841c8"},{"text":"a","italic":false,"color":"#bf4bce"},{"text":"s","italic":false,"color":"#c556d4"},{"text":"s","italic":false,"color":"#cc60da"},{"text":"i","italic":false,"color":"#d36ae0"},{"text":"v","italic":false,"color":"#d975e7"},{"text":"e","italic":false,"color":"#e07fed"},{"text":"(","italic":false,"color":"#e789f3"},{"text":"s","italic":false,"color":"#ed94f9"},{"text":") ","italic":false,"color":"#f49eff"},{"text":"&","italic":false,"color":"gray"},{"text":" ","italic":false,"color":"#ff5cc3"},{"text":"A","italic":false,"color":"#99e0ff"},{"text":"w","italic":false,"color":"#93dcfc"},{"text":"a","italic":false,"color":"#8cd7f8"},{"text":"k","italic":false,"color":"#86d3f5"},{"text":"e","italic":false,"color":"#80cff1"},{"text":"n","italic":false,"color":"#7acbee"},{"text":"i","italic":false,"color":"#73c6ea"},{"text":"n","italic":false,"color":"#6dc2e7"},{"text":"g","italic":false,"color":"#67bee3"},{"text":"(","italic":false,"color":"#61bae0"},{"text":"s","italic":false,"color":"#5ab5dc"},{"text":")","italic":false,"color":"#54b1d9"}],"minecraft:lore":$(ability_passive),"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/menu/same"}}}},\
-                    {Slot:13b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(ability_path)","minecraft:item_name":[{"text":"Moveset","italic":false,"color":"#83cb48"}],"minecraft:lore":[[{"text":"Access ","italic":false,"color":"gray"},{"text":"all","italic":false,"color":"#ce47ff"},{"text":" of the ","italic":false,"color":"gray"},{"text":"available moves","italic":false,"color":"#5ee4bb"}],[{"text":"for ","italic":false,"color":"gray"},{"text":"$(ability_proper_name)","italic":false,"color":"#fffb85"}]],"minecraft:custom_data":{ui_item:{enhanced_button:1b,ability_shortcut:1b,destination:"moveset"}}}},\
-                    {Slot:14b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(ability_path)","minecraft:item_name":[{"text":"S","italic":false,"color":"#fffc99"},{"text":"k","italic":false,"color":"#fffc8d"},{"text":"i","italic":false,"color":"#fffb81"},{"text":"n","italic":false,"color":"#fffb76"},{"text":"(","italic":false,"color":"#fffa6a"},{"text":"s","italic":false,"color":"#fffa5e"},{"text":")","italic":false,"color":"#fff952"}],"minecraft:lore":[[{"text":"Browse ","italic":false,"color":"gray"},{"text":"all","italic":false,"color":"#ce47ff"},{"text":" available options to ","italic":false,"color":"gray"},{"text":"modify","italic":false,"color":"#5ee4bb"}],[{"text":"the ","italic":false,"color":"gray"},{"text":"appearance","italic":false,"color":"#5ee4bb"},{"text":" of ","italic":false,"color":"gray"},{"text":"$(ability_proper_name)","italic":false,"color":"#fffb85"}]],"minecraft:custom_data":{ui_item:{enhanced_button:1b,ability_shortcut:1b,destination:"skin"}}}},\
+                    {Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(ability_path)/default","minecraft:item_name":[{"text":"P","italic":false,"color":"#b841c8"},{"text":"a","italic":false,"color":"#bf4bce"},{"text":"s","italic":false,"color":"#c556d4"},{"text":"s","italic":false,"color":"#cc60da"},{"text":"i","italic":false,"color":"#d36ae0"},{"text":"v","italic":false,"color":"#d975e7"},{"text":"e","italic":false,"color":"#e07fed"},{"text":"(","italic":false,"color":"#e789f3"},{"text":"s","italic":false,"color":"#ed94f9"},{"text":") ","italic":false,"color":"#f49eff"},{"text":"&","italic":false,"color":"gray"},{"text":" ","italic":false,"color":"#ff5cc3"},{"text":"A","italic":false,"color":"#99e0ff"},{"text":"w","italic":false,"color":"#93dcfc"},{"text":"a","italic":false,"color":"#8cd7f8"},{"text":"k","italic":false,"color":"#86d3f5"},{"text":"e","italic":false,"color":"#80cff1"},{"text":"n","italic":false,"color":"#7acbee"},{"text":"i","italic":false,"color":"#73c6ea"},{"text":"n","italic":false,"color":"#6dc2e7"},{"text":"g","italic":false,"color":"#67bee3"},{"text":"(","italic":false,"color":"#61bae0"},{"text":"s","italic":false,"color":"#5ab5dc"},{"text":")","italic":false,"color":"#54b1d9"}],"minecraft:lore":$(ability_passive),"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/menu/same"}}}},\
+                    {Slot:13b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(ability_path)/default","minecraft:item_name":[{"text":"Moveset","italic":false,"color":"#83cb48"}],"minecraft:lore":[[{"text":"Access ","italic":false,"color":"gray"},{"text":"all","italic":false,"color":"#ce47ff"},{"text":" of the ","italic":false,"color":"gray"},{"text":"available moves","italic":false,"color":"#5ee4bb"}],[{"text":"for ","italic":false,"color":"gray"},{"text":"$(ability_proper_name)","italic":false,"color":"#fffb85"}]],"minecraft:custom_data":{ui_item:{enhanced_button:1b,ability_shortcut:1b,destination:"moveset"}}}},\
+                    {Slot:14b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(ability_path)/default","minecraft:item_name":[{"text":"S","italic":false,"color":"#fffc99"},{"text":"k","italic":false,"color":"#fffc8d"},{"text":"i","italic":false,"color":"#fffb81"},{"text":"n","italic":false,"color":"#fffb76"},{"text":"(","italic":false,"color":"#fffa6a"},{"text":"s","italic":false,"color":"#fffa5e"},{"text":")","italic":false,"color":"#fff952"}],"minecraft:lore":[[{"text":"Browse ","italic":false,"color":"gray"},{"text":"all","italic":false,"color":"#ce47ff"},{"text":" available options to ","italic":false,"color":"gray"},{"text":"modify","italic":false,"color":"#5ee4bb"}],[{"text":"the ","italic":false,"color":"gray"},{"text":"appearance","italic":false,"color":"#5ee4bb"},{"text":" of ","italic":false,"color":"gray"},{"text":"$(ability_proper_name)","italic":false,"color":"#fffb85"}]],"minecraft:custom_data":{ui_item:{enhanced_button:1b,ability_shortcut:1b,destination:"skin"}}}},\
                     {Slot:16b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"A","italic":false,"color":"red"},{"text":"b","italic":false,"color":"#ff802b"},{"text":"il","italic":false,"color":"gold"},{"text":"i","italic":false,"color":"#ffd52b"},{"text":"ty","italic":false,"color":"yellow"},{"text":" ","italic":false,"color":"#aaff55"},{"text":"Se","italic":false,"color":"green"},{"text":"l","italic":false,"color":"#55aaaa"},{"text":"ec","italic":false,"color":"blue"},{"text":"t","italic":false,"color":"#aa55ff"},{"text":"io","italic":false,"color":"light_purple"},{"text":"n","italic":false,"color":"dark_purple"}],"minecraft:lore":[[{"text":"Browse the ","italic":false,"color":"gray"},{"text":"complete list","italic":false,"color":"#2bc5c2"},{"text":" of","italic":false,"color":"gray"}],[{"text":"all ","italic":false,"color":"gray"},{"text":"available ","italic":false,"color":"gray"},{"text":"abilities","italic":false,"color":"#e629ff"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/flip"}}}},\
                     {Slot:17b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"Sta","italic":false,"color":"red"},{"text":"t","italic":false,"color":"yellow"},{"text":"ist","italic":false,"color":"yellow"},{"text":"i","italic":false,"color":"green"},{"text":"cs","italic":false,"color":"green"}],"minecraft:lore":[[{"text":"Observe various different sets of data","italic":false,"color":"gray"}],[{"text":"ranging from ","italic":false,"color":"gray"},{"text":"general ","italic":false,"color":"green"},{"text":"or specific to the","italic":false,"color":"gray"}],[{"text":"currently equipped ability.","italic":false,"color":"yellow"}]],"minecraft:custom_data":{ui_item:{cmd:"function custom:ui/menu/pages/abilities/statistics/flip"}}}},\
                     {Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/menu","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_data":{ui_item:{cmd:"function custom:ui/menu/pages/abilities/menu/same"}}}}\
@@ -511,6 +511,7 @@ dir ability {
                 {Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"M","italic":false,"color":"#ff4d4d"},{"text":"a","italic":false,"color":"#ff594e"},{"text":"i","italic":false,"color":"#ff654e"},{"text":"n","italic":false,"color":"#ff714f"},{"text":" ","italic":false,"color":"#ff7e50"},{"text":"M","italic":false,"color":"#ff8a50"},{"text":"e","italic":false,"color":"#ff9651"},{"text":"n","italic":false,"color":"#ffa251"},{"text":"u","italic":false,"color":"#ffae52"}],"minecraft:lore":[[{"text":"The ","italic":false,"color":"gray"},{"text":"homepage","italic":false,"color":"#f2f2f2"},{"text":" of all ","italic":false,"color":"gray"},{"text":"features","italic":false,"color":"#8ae2ff"}],[{"text":"for ","italic":false,"color":"gray"},{"text":"abilities","italic":false,"color":"#e629ff"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/menu/flip"}}}},\
                 {Slot:10b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"A","italic":false,"color":"#ff7547"},{"text":"b","italic":false,"color":"#ff7b47"},{"text":"i","italic":false,"color":"#ff8147"},{"text":"l","italic":false,"color":"#ff8747"},{"text":"i","italic":false,"color":"#ff8d47"},{"text":"t","italic":false,"color":"#ff9347"},{"text":"y","italic":false,"color":"#ff9947"},{"text":" ","italic":false,"color":"#ff9f47"},{"text":"C","italic":false,"color":"#ffa447"},{"text":"o","italic":false,"color":"#ffaa47"},{"text":"o","italic":false,"color":"#ffb047"},{"text":"l","italic":false,"color":"#ffb647"},{"text":"d","italic":false,"color":"#ffbc47"},{"text":"o","italic":false,"color":"#ffc247"},{"text":"w","italic":false,"color":"#ffc847"},{"text":"n","italic":false,"color":"#ffce47"}],"minecraft:lore":[["",{"text":"Modify whether ","italic":false,"color":"gray"},{"text":"casting abilities","italic":false,"color":"#96ff66"},{"text":" will","italic":false,"color":"gray"}],["",{"text":"apply the ","italic":false,"color":"gray"},{"text":"cooldown","italic":false,"color":"#ffca57"},{"text":" restraint","italic":false,"color":"gray"}],"",["",{"text":"Cooldown: ","italic":false,"color":"gray"},{"text":"$(cooldown_state)","italic":false,"color":"#$(cooldown_color)"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/settings/administrator/cooldown"}}}},\
                 {Slot:11b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"R","italic":false,"color":"#a347ff"},{"text":"e","italic":false,"color":"#a947ff"},{"text":"s","italic":false,"color":"#af47ff"},{"text":"i","italic":false,"color":"#b447ff"},{"text":"s","italic":false,"color":"#ba47ff"},{"text":"t","italic":false,"color":"#c047ff"},{"text":"a","italic":false,"color":"#c647ff"},{"text":"n","italic":false,"color":"#cb47ff"},{"text":"c","italic":false,"color":"#d147ff"},{"text":"e","italic":false,"color":"#d747ff"}],"minecraft:lore":[["",{"text":"Control if being ","italic":false,"color":"gray"},{"text":"struck","italic":false,"color":"#b08fff"},{"text":" by other","italic":false,"color":"gray"}],["",{"text":"abilities","italic":false,"color":"#e629ff"},{"text":" is possible","italic":false,"color":"gray"}],"",["",{"text":"Resistance: ","italic":false,"color":"gray"},{"text":"$(resistance_state)","italic":false,"color":"#$(resistance_color)"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/settings/administrator/resistance"}}}},\
+                {Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"B","italic":false,"color":"#52ebff"},{"text":"y","italic":false,"color":"#56ecf3"},{"text":"p","italic":false,"color":"#59eee8"},{"text":"a","italic":false,"color":"#5defdc"},{"text":"s","italic":false,"color":"#61f0d1"},{"text":"s","italic":false,"color":"#64f2c5"},{"text":" ","italic":false,"color":"#68f3ba"},{"text":"O","italic":false,"color":"#6cf4ae"},{"text":"w","italic":false,"color":"#6ff6a3"},{"text":"n","italic":false,"color":"#73f797"},{"text":"e","italic":false,"color":"#77f88c"},{"text":"r","italic":false,"color":"#7afa80"},{"text":"s","italic":false,"color":"#7efb75"},{"text":"h","italic":false,"color":"#82fc69"},{"text":"i","italic":false,"color":"#85fe5e"},{"text":"p","italic":false,"color":"#89ff52"}],"minecraft:lore":[["",{"text":"Change the behavior of ","italic":false,"color":"gray"},{"text":"products","italic":false,"color":"#ffa34d"},{"text":" requiring","italic":false,"color":"gray"}],["",{"text":"ownership","italic":false,"color":"#2bd3fd"},{"text":" to be interacted with.","italic":false,"color":"gray"}],"",["",{"text":"Bypass: ","italic":false,"color":"gray"},{"text":"$(bypass_ownership_state)","italic":false,"color":"#$(bypass_ownership_color)"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/settings/administrator/bypass_ownership"}}}},\
                 {Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/administrator_settings","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_data":{ui_item:{cmd:"function custom:ui/menu/pages/abilities/menu/same"}}}}\
                 ]
             }
@@ -528,11 +529,14 @@ dir ability {
                     cooldown_state:"Enabled",\
                     cooldown_color:"EC3232",\
                     resistance_state:"Disabled",\
-                    resistance_color:"EC3232"\
+                    resistance_color:"EC3232",\
+                    bypass_ownership_state:"False",\
+                    bypass_ownership_color:"EC3232"\
                 }}}
 
                 execute if entity @s[tag=abilitySettings.DisabledCooldowns] run data merge storage minecraft:ui {ability:{settings:{cooldown_state:"Disabled",cooldown_color:"3cdd31"}}}
                 execute if entity @s[tag=abilitySettings.EnabledResistance] run data merge storage minecraft:ui {ability:{settings:{resistance_state:"Enabled",resistance_color:"3cdd31"}}}
+                execute if entity @s[tag=abilitySettings.BypassPurchase] run data merge storage minecraft:ui {ability:{settings:{bypass_ownership_state:"True",bypass_ownership_color:"3cdd31"}}}
             }
 
             function cooldown {
@@ -559,6 +563,18 @@ dir ability {
                 function ui:ability/settings/administrator/open
             }
 
+            function bypass_ownership {
+                execute at @s as @p run {
+                    execute unless entity @s[tag=abilitySettings.BypassPurchase] run {
+                        tag @s add abilitySettings.BypassPurchase
+                        tag @s add temp
+                    }
+                    execute if entity @s[tag=abilitySettings.BypassPurchase] unless entity @s[tag=temp] run tag @s remove abilitySettings.BypassPurchase
+                    tag @s remove temp
+                }
+                function ui:ability/settings/administrator/open
+            }
+
             function check_permissions {
                 execute if operator @s as @n[type=minecraft:chest_minecart,tag=ui] run {
                     function ui:ability/settings/administrator/flip
@@ -576,7 +592,7 @@ dir ability {
 
     dir selection {
         function mask {
-            $data modify storage ui mask set value [{Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"M","italic":false,"color":"#ff4d4d"},{"text":"a","italic":false,"color":"#ff594e"},{"text":"i","italic":false,"color":"#ff654e"},{"text":"n","italic":false,"color":"#ff714f"},{"text":" ","italic":false,"color":"#ff7e50"},{"text":"M","italic":false,"color":"#ff8a50"},{"text":"e","italic":false,"color":"#ff9651"},{"text":"n","italic":false,"color":"#ffa251"},{"text":"u","italic":false,"color":"#ffae52"}],"minecraft:lore":[[{"text":"The ","italic":false,"color":"gray"},{"text":"homepage","italic":false,"color":"#f2f2f2"},{"text":" of all ","italic":false,"color":"gray"},{"text":"features","italic":false,"color":"#8ae2ff"}],[{"text":"for ","italic":false,"color":"gray"},{"text":"abilities","italic":false,"color":"#e629ff"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/menu/flip"}}}},{Slot:10b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot1_model)","minecraft:tooltip_style":"minecraft:$(slot1_tooltip)","minecraft:item_name":$(slot1_name),"minecraft:lore":$(slot1_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot1_id)}}}},{Slot:11b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot2_model)","minecraft:tooltip_style":"minecraft:$(slot2_tooltip)","minecraft:item_name":$(slot2_name),"minecraft:lore":$(slot2_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot2_id)}}}},{Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot3_model)","minecraft:tooltip_style":"minecraft:$(slot3_tooltip)","minecraft:item_name":$(slot3_name),"minecraft:lore":$(slot3_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot3_id)}}}},{Slot:13b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot4_model)","minecraft:tooltip_style":"minecraft:$(slot4_tooltip)","minecraft:item_name":$(slot4_name),"minecraft:lore":$(slot4_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot4_id)}}}},{Slot:14b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot5_model)","minecraft:tooltip_style":"minecraft:$(slot5_tooltip)","minecraft:item_name":$(slot5_name),"minecraft:lore":$(slot5_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot5_id)}}}},{Slot:15b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot6_model)","minecraft:tooltip_style":"minecraft:$(slot6_tooltip)","minecraft:item_name":$(slot6_name),"minecraft:lore":$(slot6_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot6_id)}}}},{Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/selection1","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_data":{ui_item:{cmd:"function custom:ui/menu/pages/abilities/menu/same"}}}}]
+            $data modify storage ui mask set value [{Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"M","italic":false,"color":"#ff4d4d"},{"text":"a","italic":false,"color":"#ff594e"},{"text":"i","italic":false,"color":"#ff654e"},{"text":"n","italic":false,"color":"#ff714f"},{"text":" ","italic":false,"color":"#ff7e50"},{"text":"M","italic":false,"color":"#ff8a50"},{"text":"e","italic":false,"color":"#ff9651"},{"text":"n","italic":false,"color":"#ffa251"},{"text":"u","italic":false,"color":"#ffae52"}],"minecraft:lore":[[{"text":"The ","italic":false,"color":"gray"},{"text":"homepage","italic":false,"color":"#f2f2f2"},{"text":" of all ","italic":false,"color":"gray"},{"text":"features","italic":false,"color":"#8ae2ff"}],[{"text":"for ","italic":false,"color":"gray"},{"text":"abilities","italic":false,"color":"#e629ff"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/menu/flip"}}}},{Slot:10b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot1_model)","minecraft:tooltip_style":"minecraft:$(slot1_tooltip)/default","minecraft:item_name":$(slot1_name),"minecraft:lore":$(slot1_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot1_id)}}}},{Slot:11b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot2_model)","minecraft:tooltip_style":"minecraft:$(slot2_tooltip)/default","minecraft:item_name":$(slot2_name),"minecraft:lore":$(slot2_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot2_id)}}}},{Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot3_model)","minecraft:tooltip_style":"minecraft:$(slot3_tooltip)/default","minecraft:item_name":$(slot3_name),"minecraft:lore":$(slot3_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot3_id)}}}},{Slot:13b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot4_model)","minecraft:tooltip_style":"minecraft:$(slot4_tooltip)/default","minecraft:item_name":$(slot4_name),"minecraft:lore":$(slot4_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot4_id)}}}},{Slot:14b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot5_model)","minecraft:tooltip_style":"minecraft:$(slot5_tooltip)/default","minecraft:item_name":$(slot5_name),"minecraft:lore":$(slot5_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot5_id)}}}},{Slot:15b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot6_model)","minecraft:tooltip_style":"minecraft:$(slot6_tooltip)/default","minecraft:item_name":$(slot6_name),"minecraft:lore":$(slot6_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,selection_entry:1b,ability_id:$(slot6_id)}}}},{Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/selection1","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_data":{ui_item:{cmd:"function custom:ui/menu/pages/abilities/menu/same"}}}}]
         }
 
         function open {
@@ -659,7 +675,7 @@ dir ability {
 
         dir choice {
             function mask {
-                $data modify storage ui mask set value [{Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"A","italic":false,"color":"red"},{"text":"b","italic":false,"color":"#ff802b"},{"text":"il","italic":false,"color":"gold"},{"text":"i","italic":false,"color":"#ffd52b"},{"text":"ty","italic":false,"color":"yellow"},{"text":" ","italic":false,"color":"#aaff55"},{"text":"Se","italic":false,"color":"green"},{"text":"l","italic":false,"color":"#55aaaa"},{"text":"ec","italic":false,"color":"blue"},{"text":"t","italic":false,"color":"#aa55ff"},{"text":"io","italic":false,"color":"light_purple"},{"text":"n","italic":false,"color":"dark_purple"}],"minecraft:lore":[[{"text":"Browse the ","italic":false,"color":"gray"},{"text":"complete list","italic":false,"color":"#2bc5c2"},{"text":" of","italic":false,"color":"gray"}],[{"text":"all ","italic":false,"color":"gray"},{"text":"available ","italic":false,"color":"gray"},{"text":"abilities","italic":false,"color":"#e629ff"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/flip"}}}},{Slot:10b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":[{"text":"S","italic":false,"color":"#b82500"},{"text":"e","italic":false,"color":"#bc2d06"},{"text":"c","italic":false,"color":"#bf360c"},{"text":"r","italic":false,"color":"#c33e12"},{"text":"e","italic":false,"color":"#c64717"},{"text":"t","italic":false,"color":"#ca4f1d"},{"text":" ","italic":false,"color":"#cd5723"},{"text":"I","italic":false,"color":"#d16029"},{"text":"n","italic":false,"color":"#d4682f"},{"text":"t","italic":false,"color":"#d87135"},{"text":"e","italic":false,"color":"#dc793b"},{"text":"r","italic":false,"color":"#df8140"},{"text":"a","italic":false,"color":"#e38a46"},{"text":"c","italic":false,"color":"#e6924c"},{"text":"t","italic":false,"color":"#ea9b52"},{"text":"i","italic":false,"color":"#eda358"},{"text":"o","italic":false,"color":"#f1ab5e"},{"text":"n","italic":false,"color":"#f4b463"},{"text":"(","italic":false,"color":"#f8bc69"},{"text":"s","italic":false,"color":"#fbc56f"},{"text":")","italic":false,"color":"#ffcd75"}],"minecraft:lore":$(interaction_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,secret_interaction:1b,interaction_cycle:$(interaction_cycle)}}}},{Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":[{"text":"P","italic":false,"color":"#b841c8"},{"text":"a","italic":false,"color":"#bf4bce"},{"text":"s","italic":false,"color":"#c556d4"},{"text":"s","italic":false,"color":"#cc60da"},{"text":"i","italic":false,"color":"#d36ae0"},{"text":"v","italic":false,"color":"#d975e7"},{"text":"e","italic":false,"color":"#e07fed"},{"text":"(","italic":false,"color":"#e789f3"},{"text":"s","italic":false,"color":"#ed94f9"},{"text":") ","italic":false,"color":"#f49eff"},{"text":"&","italic":false,"color":"gray"},{"text":" ","italic":false,"color":"#ff5cc3"},{"text":"A","italic":false,"color":"#99e0ff"},{"text":"w","italic":false,"color":"#93dcfc"},{"text":"a","italic":false,"color":"#8cd7f8"},{"text":"k","italic":false,"color":"#86d3f5"},{"text":"e","italic":false,"color":"#80cff1"},{"text":"n","italic":false,"color":"#7acbee"},{"text":"i","italic":false,"color":"#73c6ea"},{"text":"n","italic":false,"color":"#6dc2e7"},{"text":"g","italic":false,"color":"#67bee3"},{"text":"(","italic":false,"color":"#61bae0"},{"text":"s","italic":false,"color":"#5ab5dc"},{"text":")","italic":false,"color":"#54b1d9"}],"minecraft:lore":$(passive),"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/same"}}}},{Slot:13b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":[{"text":"Moveset","italic":false,"color":"#83cb48"}],"minecraft:lore":[[{"text":"Access ","italic":false,"color":"gray"},{"text":"all","italic":false,"color":"#ce47ff"},{"text":" of the ","italic":false,"color":"gray"},{"text":"available moves","italic":false,"color":"#5ee4bb"}],[{"text":"for ","italic":false,"color":"gray"},{"text":"$(proper_name)","italic":false,"color":"#fffb85"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/moveset/flip"}}}},{Slot:14b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":[{"text":"S","italic":false,"color":"#fffc99"},{"text":"k","italic":false,"color":"#fffc8d"},{"text":"i","italic":false,"color":"#fffb81"},{"text":"n","italic":false,"color":"#fffb76"},{"text":"(","italic":false,"color":"#fffa6a"},{"text":"s","italic":false,"color":"#fffa5e"},{"text":")","italic":false,"color":"#fff952"}],"minecraft:lore":[[{"text":"Browse ","italic":false,"color":"gray"},{"text":"all","italic":false,"color":"#ce47ff"},{"text":" available options to ","italic":false,"color":"gray"},{"text":"modify","italic":false,"color":"#5ee4bb"}],[{"text":"the ","italic":false,"color":"gray"},{"text":"appearance","italic":false,"color":"#5ee4bb"},{"text":" of ","italic":false,"color":"gray"},{"text":"$(proper_name)","italic":false,"color":"#fffb85"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/skin/flip"}}}},{Slot:16b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":$(ability_name),"minecraft:lore":$(ability_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"ability"}}}},{Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/overview","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_model_data":{strings:["$(path)"]},"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/same"}}}}]
+                $data modify storage ui mask set value [{Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"A","italic":false,"color":"red"},{"text":"b","italic":false,"color":"#ff802b"},{"text":"il","italic":false,"color":"gold"},{"text":"i","italic":false,"color":"#ffd52b"},{"text":"ty","italic":false,"color":"yellow"},{"text":" ","italic":false,"color":"#aaff55"},{"text":"Se","italic":false,"color":"green"},{"text":"l","italic":false,"color":"#55aaaa"},{"text":"ec","italic":false,"color":"blue"},{"text":"t","italic":false,"color":"#aa55ff"},{"text":"io","italic":false,"color":"light_purple"},{"text":"n","italic":false,"color":"dark_purple"}],"minecraft:lore":[[{"text":"Browse the ","italic":false,"color":"gray"},{"text":"complete list","italic":false,"color":"#2bc5c2"},{"text":" of","italic":false,"color":"gray"}],[{"text":"all ","italic":false,"color":"gray"},{"text":"available ","italic":false,"color":"gray"},{"text":"abilities","italic":false,"color":"#e629ff"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/flip"}}}},{Slot:10b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":[{"text":"S","italic":false,"color":"#b82500"},{"text":"e","italic":false,"color":"#bc2d06"},{"text":"c","italic":false,"color":"#bf360c"},{"text":"r","italic":false,"color":"#c33e12"},{"text":"e","italic":false,"color":"#c64717"},{"text":"t","italic":false,"color":"#ca4f1d"},{"text":" ","italic":false,"color":"#cd5723"},{"text":"I","italic":false,"color":"#d16029"},{"text":"n","italic":false,"color":"#d4682f"},{"text":"t","italic":false,"color":"#d87135"},{"text":"e","italic":false,"color":"#dc793b"},{"text":"r","italic":false,"color":"#df8140"},{"text":"a","italic":false,"color":"#e38a46"},{"text":"c","italic":false,"color":"#e6924c"},{"text":"t","italic":false,"color":"#ea9b52"},{"text":"i","italic":false,"color":"#eda358"},{"text":"o","italic":false,"color":"#f1ab5e"},{"text":"n","italic":false,"color":"#f4b463"},{"text":"(","italic":false,"color":"#f8bc69"},{"text":"s","italic":false,"color":"#fbc56f"},{"text":")","italic":false,"color":"#ffcd75"}],"minecraft:lore":$(interaction_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,secret_interaction:1b,interaction_cycle:$(interaction_cycle)}}}},{Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":[{"text":"P","italic":false,"color":"#b841c8"},{"text":"a","italic":false,"color":"#bf4bce"},{"text":"s","italic":false,"color":"#c556d4"},{"text":"s","italic":false,"color":"#cc60da"},{"text":"i","italic":false,"color":"#d36ae0"},{"text":"v","italic":false,"color":"#d975e7"},{"text":"e","italic":false,"color":"#e07fed"},{"text":"(","italic":false,"color":"#e789f3"},{"text":"s","italic":false,"color":"#ed94f9"},{"text":") ","italic":false,"color":"#f49eff"},{"text":"&","italic":false,"color":"gray"},{"text":" ","italic":false,"color":"#ff5cc3"},{"text":"A","italic":false,"color":"#99e0ff"},{"text":"w","italic":false,"color":"#93dcfc"},{"text":"a","italic":false,"color":"#8cd7f8"},{"text":"k","italic":false,"color":"#86d3f5"},{"text":"e","italic":false,"color":"#80cff1"},{"text":"n","italic":false,"color":"#7acbee"},{"text":"i","italic":false,"color":"#73c6ea"},{"text":"n","italic":false,"color":"#6dc2e7"},{"text":"g","italic":false,"color":"#67bee3"},{"text":"(","italic":false,"color":"#61bae0"},{"text":"s","italic":false,"color":"#5ab5dc"},{"text":")","italic":false,"color":"#54b1d9"}],"minecraft:lore":$(passive),"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/same"}}}},{Slot:13b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":[{"text":"Moveset","italic":false,"color":"#83cb48"}],"minecraft:lore":[[{"text":"Access ","italic":false,"color":"gray"},{"text":"all","italic":false,"color":"#ce47ff"},{"text":" of the ","italic":false,"color":"gray"},{"text":"available moves","italic":false,"color":"#5ee4bb"}],[{"text":"for ","italic":false,"color":"gray"},{"text":"$(proper_name)","italic":false,"color":"#fffb85"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/moveset/flip"}}}},{Slot:14b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":[{"text":"S","italic":false,"color":"#fffc99"},{"text":"k","italic":false,"color":"#fffc8d"},{"text":"i","italic":false,"color":"#fffb81"},{"text":"n","italic":false,"color":"#fffb76"},{"text":"(","italic":false,"color":"#fffa6a"},{"text":"s","italic":false,"color":"#fffa5e"},{"text":")","italic":false,"color":"#fff952"}],"minecraft:lore":[[{"text":"Browse ","italic":false,"color":"gray"},{"text":"all","italic":false,"color":"#ce47ff"},{"text":" available options to ","italic":false,"color":"gray"},{"text":"modify","italic":false,"color":"#5ee4bb"}],[{"text":"the ","italic":false,"color":"gray"},{"text":"appearance","italic":false,"color":"#5ee4bb"},{"text":" of ","italic":false,"color":"gray"},{"text":"$(proper_name)","italic":false,"color":"#fffb85"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/skin/flip"}}}},{Slot:16b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":$(ability_name),"minecraft:lore":$(ability_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"ability"}}}},{Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/overview","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_model_data":{strings:["$(path)"]},"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/same"}}}}]
             }
 
             function open {
@@ -727,7 +743,7 @@ dir ability {
 
             dir moveset {
                 function mask {
-                    $data modify storage ui mask set value [{Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"A","italic":false,"color":"#ae00ff"},{"text":"b","italic":false,"color":"#b207ff"},{"text":"i","italic":false,"color":"#b50eff"},{"text":"l","italic":false,"color":"#b914ff"},{"text":"i","italic":false,"color":"#bd1bff"},{"text":"t","italic":false,"color":"#c022ff"},{"text":"y","italic":false,"color":"#c429ff"},{"text":" ","italic":false,"color":"#c830ff"},{"text":"O","italic":false,"color":"#cb36ff"},{"text":"v","italic":false,"color":"#cf3dff"},{"text":"e","italic":false,"color":"#d344ff"},{"text":"r","italic":false,"color":"#d64bff"},{"text":"v","italic":false,"color":"#da52ff"},{"text":"i","italic":false,"color":"#de58ff"},{"text":"e","italic":false,"color":"#e15fff"},{"text":"w","italic":false,"color":"#e566ff"}],"minecraft:lore":[[{"color":"gray","italic":false,"text":"View all relevant information"}],[{"color":"gray","italic":false,"text":"for "},{"color":"#fffb85","italic":false,"text":"$(proper_name)"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/flip"}}}},{Slot:$(slot1_pos),id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot1_model)","minecraft:tooltip_display":{hide_tooltip:$(slot1_visibility)},"minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":$(slot1_name),"minecraft:lore":$(slot1_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,moveset_entry:1b,slot_id:1,cycle:$(slot1_cycle)}}}},{Slot:$(slot2_pos),id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot2_model)","minecraft:tooltip_display":{hide_tooltip:$(slot2_visibility)},"minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":$(slot2_name),"minecraft:lore":$(slot2_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,moveset_entry:1b,slot_id:2,cycle:$(slot2_cycle)}}}},{Slot:$(slot3_pos),id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot3_model)","minecraft:tooltip_display":{hide_tooltip:$(slot3_visibility)},"minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":$(slot3_name),"minecraft:lore":$(slot3_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,moveset_entry:1b,slot_id:3,cycle:$(slot3_cycle)}}}},{Slot:$(slot4_pos),id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot4_model)","minecraft:tooltip_display":{hide_tooltip:$(slot4_visibility)},"minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":$(slot4_name),"minecraft:lore":$(slot4_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,moveset_entry:1b,slot_id:4,cycle:$(slot4_cycle)}}}},{Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/moveset","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_model_data":{strings:["$(path)"],floats:[$(moveset_count)]},"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/moveset/same"}}}}]
+                    $data modify storage ui mask set value [{Slot:4b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"A","italic":false,"color":"#ae00ff"},{"text":"b","italic":false,"color":"#b207ff"},{"text":"i","italic":false,"color":"#b50eff"},{"text":"l","italic":false,"color":"#b914ff"},{"text":"i","italic":false,"color":"#bd1bff"},{"text":"t","italic":false,"color":"#c022ff"},{"text":"y","italic":false,"color":"#c429ff"},{"text":" ","italic":false,"color":"#c830ff"},{"text":"O","italic":false,"color":"#cb36ff"},{"text":"v","italic":false,"color":"#cf3dff"},{"text":"e","italic":false,"color":"#d344ff"},{"text":"r","italic":false,"color":"#d64bff"},{"text":"v","italic":false,"color":"#da52ff"},{"text":"i","italic":false,"color":"#de58ff"},{"text":"e","italic":false,"color":"#e15fff"},{"text":"w","italic":false,"color":"#e566ff"}],"minecraft:lore":[[{"color":"gray","italic":false,"text":"View all relevant information"}],[{"color":"gray","italic":false,"text":"for "},{"color":"#fffb85","italic":false,"text":"$(proper_name)"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/flip"}}}},{Slot:$(slot1_pos),id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot1_model)","minecraft:tooltip_display":{hide_tooltip:$(slot1_visibility)},"minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":$(slot1_name),"minecraft:lore":$(slot1_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,moveset_entry:1b,slot_id:1,cycle:$(slot1_cycle)}}}},{Slot:$(slot2_pos),id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot2_model)","minecraft:tooltip_display":{hide_tooltip:$(slot2_visibility)},"minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":$(slot2_name),"minecraft:lore":$(slot2_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,moveset_entry:1b,slot_id:2,cycle:$(slot2_cycle)}}}},{Slot:$(slot3_pos),id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot3_model)","minecraft:tooltip_display":{hide_tooltip:$(slot3_visibility)},"minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":$(slot3_name),"minecraft:lore":$(slot3_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,moveset_entry:1b,slot_id:3,cycle:$(slot3_cycle)}}}},{Slot:$(slot4_pos),id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(slot4_model)","minecraft:tooltip_display":{hide_tooltip:$(slot4_visibility)},"minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":$(slot4_name),"minecraft:lore":$(slot4_lore),"minecraft:custom_data":{ui_item:{enhanced_button:1b,moveset_entry:1b,slot_id:4,cycle:$(slot4_cycle)}}}},{Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/moveset","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_model_data":{strings:["$(path)"],floats:[$(moveset_count)]},"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/moveset/same"}}}}]
                 }
 
                 function open {
@@ -810,7 +826,7 @@ dir ability {
 
             dir skin {
                 function mask {
-                    $data modify storage ui mask set value [{Slot:5b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"A","italic":false,"color":"#ae00ff"},{"text":"b","italic":false,"color":"#b207ff"},{"text":"i","italic":false,"color":"#b50eff"},{"text":"l","italic":false,"color":"#b914ff"},{"text":"i","italic":false,"color":"#bd1bff"},{"text":"t","italic":false,"color":"#c022ff"},{"text":"y","italic":false,"color":"#c429ff"},{"text":" ","italic":false,"color":"#c830ff"},{"text":"O","italic":false,"color":"#cb36ff"},{"text":"v","italic":false,"color":"#cf3dff"},{"text":"e","italic":false,"color":"#d344ff"},{"text":"r","italic":false,"color":"#d64bff"},{"text":"v","italic":false,"color":"#da52ff"},{"text":"i","italic":false,"color":"#de58ff"},{"text":"e","italic":false,"color":"#e15fff"},{"text":"w","italic":false,"color":"#e566ff"}],"minecraft:lore":[[{"color":"gray","italic":false,"text":"View all relevant information"}],[{"color":"gray","italic":false,"text":"for "},{"color":"#fffb85","italic":false,"text":"$(proper_name)"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/flip"}}}},{Slot:10b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(equipped_model)","minecraft:tooltip_style":"minecraft:$(path)","minecraft:item_name":$(equipped_name),"minecraft:lore":$(equipped_lore),"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/skin/same"}}}},{Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin1_model)","minecraft:tooltip_style":"minecraft:$(path)","minecraft:tooltip_display":{hide_tooltip:$(skin1_display)},"minecraft:item_name":$(skin1_name),"minecraft:lore":$(skin1_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin1"}}}},{Slot:13b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin2_model)","minecraft:tooltip_style":"minecraft:$(path)","minecraft:tooltip_display":{hide_tooltip:$(skin2_display)},"minecraft:item_name":$(skin2_name),"minecraft:lore":$(skin2_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin2"}}}},{Slot:14b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin3_model)","minecraft:tooltip_style":"minecraft:$(path)","minecraft:tooltip_display":{hide_tooltip:$(skin3_display)},"minecraft:item_name":$(skin3_name),"minecraft:lore":$(skin3_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin3"}}}},{Slot:15b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin4_model)","minecraft:tooltip_style":"minecraft:$(path)","minecraft:tooltip_display":{hide_tooltip:$(skin4_display)},"minecraft:item_name":$(skin4_name),"minecraft:lore":$(skin4_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin4"}}}},{Slot:16b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin5_model)","minecraft:tooltip_style":"minecraft:$(path)","minecraft:tooltip_display":{hide_tooltip:$(skin5_display)},"minecraft:item_name":$(skin5_name),"minecraft:lore":$(skin5_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin5"}}}},{Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/skin","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_model_data":{strings:["$(path)"],floats:[$(skin_count)]},"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/skin/same"}}}}]
+                    $data modify storage ui mask set value [{Slot:5b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"minecraft:empty","minecraft:item_name":[{"text":"A","italic":false,"color":"#ae00ff"},{"text":"b","italic":false,"color":"#b207ff"},{"text":"i","italic":false,"color":"#b50eff"},{"text":"l","italic":false,"color":"#b914ff"},{"text":"i","italic":false,"color":"#bd1bff"},{"text":"t","italic":false,"color":"#c022ff"},{"text":"y","italic":false,"color":"#c429ff"},{"text":" ","italic":false,"color":"#c830ff"},{"text":"O","italic":false,"color":"#cb36ff"},{"text":"v","italic":false,"color":"#cf3dff"},{"text":"e","italic":false,"color":"#d344ff"},{"text":"r","italic":false,"color":"#d64bff"},{"text":"v","italic":false,"color":"#da52ff"},{"text":"i","italic":false,"color":"#de58ff"},{"text":"e","italic":false,"color":"#e15fff"},{"text":"w","italic":false,"color":"#e566ff"}],"minecraft:lore":[[{"color":"gray","italic":false,"text":"View all relevant information"}],[{"color":"gray","italic":false,"text":"for "},{"color":"#fffb85","italic":false,"text":"$(proper_name)"}]],"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/flip"}}}},{Slot:10b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(equipped_model)","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:item_name":$(equipped_name),"minecraft:lore":$(equipped_lore),"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/skin/same"}}}},{Slot:12b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin1_model)","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:tooltip_display":{hide_tooltip:$(skin1_display)},"minecraft:item_name":$(skin1_name),"minecraft:lore":$(skin1_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin1"}}}},{Slot:13b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin2_model)","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:tooltip_display":{hide_tooltip:$(skin2_display)},"minecraft:item_name":$(skin2_name),"minecraft:lore":$(skin2_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin2"}}}},{Slot:14b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin3_model)","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:tooltip_display":{hide_tooltip:$(skin3_display)},"minecraft:item_name":$(skin3_name),"minecraft:lore":$(skin3_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin3"}}}},{Slot:15b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin4_model)","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:tooltip_display":{hide_tooltip:$(skin4_display)},"minecraft:item_name":$(skin4_name),"minecraft:lore":$(skin4_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin4"}}}},{Slot:16b,id:"minecraft:arrow",count:1,components:{"minecraft:item_model":"$(skin5_model)","minecraft:tooltip_style":"minecraft:$(path)/default","minecraft:tooltip_display":{hide_tooltip:$(skin5_display)},"minecraft:item_name":$(skin5_name),"minecraft:lore":$(skin5_price),"minecraft:custom_data":{ui_item:{enhanced_button:1b,purchase_choice:1b,product:"skin5"}}}},{Slot:26b,id:"minecraft:arrow","components":{"minecraft:item_model":"minecraft:ui/ability/skin","minecraft:tooltip_display":{hide_tooltip:true},"minecraft:custom_model_data":{strings:["$(path)"],floats:[$(skin_count)]},"minecraft:custom_data":{ui_item:{cmd:"function ui:ability/selection/choice/skin/same"}}}}]
                 }
 
                 function open {
@@ -913,7 +929,7 @@ dir cassette {
                 execute at @s as @p run {
                     scoreboard players reset @s cassettePlay.Duration
                     scoreboard players reset @s cassettePlay.Incremental
-                    playsound minecraft:cassette.menu.play record @s ~ ~ ~
+                    playsound minecraft:ui.cassette.play record @s ~ ~ ~
                     execute if score @s uiCassette.SettingsTargeting matches 1 run {
                         execute if score @s uiCassette.CollectionSort matches 1..6 run function ui:cassette/menu/play/target/all
                         execute if score @s uiCassette.CollectionSort matches 7 run function ui:cassette/menu/play/target/playlist1
@@ -1160,7 +1176,7 @@ dir cassette {
             }
 
             function same {
-                execute at @s as @p run playsound minecraft:cassette.ui.error record @s ~ ~ ~
+                execute at @s as @p run playsound minecraft:ui.error record @s ~ ~ ~
                 function ui:cassette/settings/default/open
             }
 
@@ -1176,7 +1192,7 @@ dir cassette {
                     scoreboard players reset @s cassettePlay.FeedbackIncrement
                     execute if score @s uiCassette.SettingsFeedback matches 4.. run scoreboard players set @s uiCassette.SettingsFeedback 1
 
-                    playsound minecraft:cassette.ui.cycle record @s ~ ~ ~
+                    playsound minecraft:ui.cycle record @s ~ ~ ~
                 }
                 function ui:cassette/settings/default/open
             }
@@ -1186,7 +1202,7 @@ dir cassette {
                     scoreboard players add @s uiCassette.SettingsParty 1
                     execute if score @s uiCassette.SettingsParty matches 5.. run scoreboard players set @s uiCassette.SettingsParty 1
 
-                    playsound minecraft:cassette.ui.cycle record @s ~ ~ ~
+                    playsound minecraft:ui.cycle record @s ~ ~ ~
                 }
                 function ui:cassette/settings/default/open
             }
@@ -1196,7 +1212,7 @@ dir cassette {
                     scoreboard players add @s uiCassette.SettingsTargeting 1
                     execute if score @s uiCassette.SettingsTargeting matches 5.. run scoreboard players set @s uiCassette.SettingsTargeting 1
 
-                    playsound minecraft:cassette.ui.cycle record @s ~ ~ ~
+                    playsound minecraft:ui.cycle record @s ~ ~ ~
                 }
                 function ui:cassette/settings/default/open
             }
@@ -1225,7 +1241,7 @@ dir cassette {
             }
 
             function same {
-                execute at @s as @p run playsound minecraft:cassette.ui.error record @s ~ ~ ~
+                execute at @s as @p run playsound minecraft:ui.error record @s ~ ~ ~
                 function ui:cassette/settings/administrator/open
             }
 
@@ -1355,7 +1371,7 @@ dir cassette {
             }
 
             function same {
-                execute at @s as @p run playsound minecraft:cassette.ui.error record @s ~ ~ ~
+                execute at @s as @p run playsound minecraft:ui.error record @s ~ ~ ~
                 function custom:ui/menu/pages/cassettes/collection/bonus/open
             }
 
@@ -1414,7 +1430,7 @@ dir cassette {
                 }
 
                 function same {
-                    execute at @s as @p run playsound minecraft:cassette.ui.error record @s ~ ~ ~
+                    execute at @s as @p run playsound minecraft:ui.error record @s ~ ~ ~
                     function custom:ui/menu/pages/cassettes/collection/bonus/vanilla/open
                 }
 
@@ -1528,7 +1544,7 @@ dir cassette {
                     scoreboard players add @s uiCassette.CollectionOperation 1
                     execute if score @s uiCassette.CollectionOperation matches 5.. run scoreboard players set @s uiCassette.CollectionOperation 1
 
-                    playsound minecraft:cassette.ui.cycle record @s ~ ~ ~ 1
+                    playsound minecraft:ui.cycle record @s ~ ~ ~ 1
                 }
                 function ui:cassette/collection/open
             }
@@ -1538,7 +1554,7 @@ dir cassette {
                     scoreboard players add @s uiCassette.CollectionOperation 1
                     execute if score @s uiCassette.CollectionOperation matches 5.. run scoreboard players set @s uiCassette.CollectionOperation 1
 
-                    playsound minecraft:cassette.ui.cycle record @s ~ ~ ~ 1
+                    playsound minecraft:ui.cycle record @s ~ ~ ~ 1
                 }
                 function ui:cassette/collection/bonus/open
             }
@@ -1548,7 +1564,7 @@ dir cassette {
                     scoreboard players add @s uiCassette.CollectionOperation 1
                     execute if score @s uiCassette.CollectionOperation matches 4.. run scoreboard players set @s uiCassette.CollectionOperation 1
 
-                    playsound minecraft:cassette.ui.cycle record @s ~ ~ ~ 1
+                    playsound minecraft:ui.cycle record @s ~ ~ ~ 1
                 }
                 function ui:cassette/collection/bonus/vanilla/open
             }
@@ -1577,7 +1593,7 @@ dir cassette {
                 $execute if entity @s[advancements={cassette:ownership/$(click_id)=true}] run block { with storage minecraft:cassette fetch
                     execute store result storage minecraft:cassette play.last_played int 1 run scoreboard players get @s cassettePlay.Last
                     scoreboard players reset @s cassettePlay.Duration                      
-                    playsound minecraft:cassette.menu.play record @s ~ ~ ~
+                    playsound minecraft:ui.cassette.play record @s ~ ~ ~
 
                     # increment change
                     $execute if score @s uiCassette.SettingsFeedback matches 2 run scoreboard players set @s cassettePlay.FeedbackIncrement $(slot_entry)
@@ -1590,19 +1606,19 @@ dir cassette {
                 }
 
                 $execute if entity @s[advancements={cassette:ownership/$(click_id)=false}] run {
-                    playsound minecraft:cassette.ui.error record @s ~ ~ ~
+                    playsound minecraft:ui.error record @s ~ ~ ~
                 }
             }
 
             function play_vanilla {
                 stopsound @s record
-                playsound minecraft:cassette.menu.play record @s ~ ~ ~
+                playsound minecraft:ui.cassette.play record @s ~ ~ ~
                 $playsound minecraft:cassette.$(click_id) record @s ~ ~ ~ 999999999999999999999999999999999  
             }
 
             function extract {
                 $execute if entity @s[advancements={cassette:ownership/$(click_id)=false}] run {
-                    playsound minecraft:cassette.ui.error record @s ~ ~ ~
+                    playsound minecraft:ui.error record @s ~ ~ ~
                 }
 
                 $execute if entity @s[advancements={cassette:ownership/$(click_id)=true}] run block { with storage minecraft:cassette fetch
@@ -1614,7 +1630,7 @@ dir cassette {
                     }
                     
                     $advancement revoke @s only cassette:ownership/$(click_id)
-                    playsound minecraft:cassette.collection.eject record @s ~ ~ ~
+                    playsound minecraft:ui.cassette.eject record @s ~ ~ ~
                     $stopsound @s record minecraft:cassette.$(click_id)
                 }
             }
@@ -1691,7 +1707,7 @@ dir cassette {
                     scoreboard players add @s uiCassette.CollectionSort 1
                     execute if score @s uiCassette.CollectionSort matches 9.. run scoreboard players set @s uiCassette.CollectionSort 1
 
-                    playsound minecraft:cassette.ui.cycle record @s ~ ~ ~ 1
+                    playsound minecraft:ui.cycle record @s ~ ~ ~ 1
                 }
                 function ui:cassette/collection/open
             }
@@ -2111,7 +2127,7 @@ dir cassette {
         }
 
         function same {
-            execute at @s as @p run playsound minecraft:cassette.ui.error record @s ~ ~ ~
+            execute at @s as @p run playsound minecraft:ui.error record @s ~ ~ ~
             function ui:cassette/collection/open
         }
 
@@ -2194,7 +2210,7 @@ dir cassette {
         function leave {
             execute at @s as @p run {
                 execute unless entity @s[tag=cassetteParty.User] run {
-                    playsound minecraft:cassette.ui.error record @s ~ ~ ~ 1
+                    playsound minecraft:ui.error record @s ~ ~ ~ 1
                 }
 
                 execute if entity @s[tag=cassetteParty.User] run {
@@ -2378,7 +2394,7 @@ dir cassette {
         }
 
         function same {
-            execute at @s as @p run playsound minecraft:cassette.ui.error record @s ~ ~ ~
+            execute at @s as @p run playsound minecraft:ui.error record @s ~ ~ ~
             function ui:cassette/party/open
         }
 
@@ -2416,9 +2432,9 @@ dir purchase {
                 $data modify storage minecraft:ui generate.purchase.ownership_tag set from storage minecraft:ability index.$(ability_id).product.$(product_name).ownership_tag
 
                 block { with storage minecraft:ui generate.purchase
-                    $execute if entity @s[tag=$(ownership_tag)] run function ui:purchase/equip/main with storage minecraft:ui generate.purchase
+                    $execute unless entity @s[tag=!$(ownership_tag),tag=!abilitySettings.BypassPurchase] run function ui:purchase/equip/main with storage minecraft:ui generate.purchase
 
-                    $execute unless entity @s[tag=$(ownership_tag)] run {
+                    $execute if entity @s[tag=!$(ownership_tag),tag=!abilitySettings.BypassPurchase] run {
                         function ui:purchase/requirement/items with storage minecraft:ui generate.purchase
                         function ui:purchase/requirement/advancements with storage minecraft:ui generate.purchase
                         function ui:purchase/requirement/bypass with storage minecraft:ui generate.purchase
@@ -2571,7 +2587,7 @@ dir purchase {
             }
             data modify storage minecraft:ui generate.purchase.price_lore append value ""
 
-            $execute unless entity @s[tag=$(ownership_tag)] run block { with storage minecraft:ui generate.purchase
+            $execute if entity @s[tag=!$(ownership_tag),tag=!abilitySettings.BypassPurchase] run block { with storage minecraft:ui generate.purchase
                 data modify storage minecraft:ui generate.purchase.price_lore append value ["",{"text":"Ability Price","italic":false,"color":"gold"}]
 
                 # generate requirements
@@ -2634,7 +2650,7 @@ dir purchase {
                 tag @s remove uiPurchase.CostFound
             }
 
-            $execute if entity @s[tag=$(ownership_tag)] run block { with storage minecraft:ui generate.purchase
+            $execute unless entity @s[tag=!$(ownership_tag),tag=!abilitySettings.BypassPurchase] run block { with storage minecraft:ui generate.purchase
                 # ability ownership display
                 $execute if data storage minecraft:ability index.$(ability_id).product.$(product_name){type:"ability"} run block { with storage minecraft:ui generate.purchase
                     data modify storage minecraft:ui generate.purchase.price_lore append value ["",{"text":"Ability Ratings","italic":false,"color":"gold"}]
@@ -2650,7 +2666,8 @@ dir purchase {
                 data merge storage minecraft:ui {generate:{purchase:{equip_text:"No",equip_color:"EC3232"}}}
                 $execute if entity @s[tag=$(equipped_tag)] run data merge storage minecraft:ui {generate:{purchase:{equip_text:"Yes",equip_color:"3cdd31"}}}
                 block { with storage minecraft:ui generate.purchase
-                    data modify storage minecraft:ui generate.purchase.price_lore append value ["",{"text":"Ownership: ","italic":false,"color":"gray"},{"text":"Yes","italic":false,"color":"#3cdd31"}]
+                    $execute if entity @s[tag=$(ownership_tag)] run data modify storage minecraft:ui generate.purchase.price_lore append value ["",{"text":"Ownership: ","italic":false,"color":"gray"},{"text":"Yes","italic":false,"color":"#3cdd31"}]
+                    $execute unless entity @s[tag=$(ownership_tag)] run data modify storage minecraft:ui generate.purchase.price_lore append value ["",{"text":"Ownership: ","italic":false,"color":"gray"},{"text":"No","italic":false,"color":"#EC3232"}]
                     $data modify storage minecraft:ui generate.purchase.price_lore append value ["",{"text":"Equipped: ","italic":false,"color":"gray"},{"text":"$(equip_text)","italic":false,"color":"#$(equip_color)"}]
                 }
             }
@@ -2659,6 +2676,17 @@ dir purchase {
             tag @s remove uiPurchase.ItemCheck
             tag @s remove uiPurchase.AdvancementCheck
             scoreboard players reset .bypassCheck uiPurchase.Broad
+
+            # skin credits
+            $execute if entity @s[tag=abilitySettings.Credits] if data storage minecraft:ability index.$(ability_id).product.$(product_name){type:"skin"} run block { with storage minecraft:ui generate.purchase
+                data modify storage minecraft:ui generate.purchase.credit_creator set value "BaconEater"
+                $execute if data storage minecraft:ability index.$(ability_id).product.$(product_name).credit.creator run data modify storage minecraft:ui generate.purchase.credit_creator set from storage minecraft:ability index.$(ability_id).product.$(product_name).credit.creator
+                data modify storage minecraft:ui generate.purchase.price_lore append value ""
+                data modify storage minecraft:ui generate.purchase.price_lore append value ["",{"text":"Credit","italic":false,"color":"gold"}]
+                block { with storage minecraft:ui generate.purchase
+                    $data modify storage minecraft:ui generate.purchase.price_lore append value [{"text":"Creator: ","italic":false,"color":"gray"},{"text":"$(credit_creator)","italic":false,"color":"#6190FF"}]
+                }
+            }
         }
 
         # if it attempts to generate an index that does not exist
@@ -2720,7 +2748,7 @@ dir purchase {
                 REPEAT (1,4) as i {
                     $execute if data storage minecraft:ability index.$(ability_id).product.$(product_name).items.request<%i%> run block { with storage minecraft:ui generate.purchase
                         $data modify storage minecraft:ui generate.purchase.request_type set from storage minecraft:ability index.$(ability_id).product.$(product_name).items.request<%i%>.type
-                    
+
                         data merge storage minecraft:ui {generate:{purchase:{request_tag:[]}}}
                         $execute if data storage minecraft:ability index.$(ability_id).product.$(product_name).items.request<%i%>.tag run block { with storage minecraft:ui generate.purchase
                             $data modify storage minecraft:ui generate.purchase.request_tag_insert set from storage minecraft:ability index.$(ability_id).product.$(product_name).items.request<%i%>.tag
@@ -3123,6 +3151,25 @@ dir generate {
                 }
                 scoreboard players reset .skinTotal uiAbility.SelectionBroad
                 scoreboard players reset .skinOwnership uiAbility.SelectionBroad
+
+                # credits: only shown when enabled and credit data exists
+                execute if entity @s[tag=abilitySettings.Credits] run {
+                    data modify storage minecraft:ui generate.selection.credit_code set value "BaconEater"
+                    data modify storage minecraft:ui generate.selection.credit_model set value "BaconEater"
+                    data modify storage minecraft:ui generate.selection.credit_tooltip set value "BaconEater"
+
+                    execute if data storage minecraft:ui generate.selection.product.ability.credit.code run data modify storage minecraft:ui generate.selection.credit_code set from storage minecraft:ui generate.selection.product.ability.credit.code
+                    execute if data storage minecraft:ui generate.selection.product.ability.credit.model run data modify storage minecraft:ui generate.selection.credit_model set from storage minecraft:ui generate.selection.product.ability.credit.model
+                    execute if data storage minecraft:ui generate.selection.product.ability.credit.tooltip run data modify storage minecraft:ui generate.selection.credit_tooltip set from storage minecraft:ui generate.selection.product.ability.credit.tooltip
+
+                    data modify storage minecraft:ui generate.selection.lore append value ""
+                    data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"Credit","italic":false,"color":"gold"}]
+                    block { with storage minecraft:ui generate.selection
+                        $data modify storage minecraft:ui generate.selection.lore append value [{"text":"Code: ","italic":false,"color":"gray"},{"text":"$(credit_code)","italic":false,"color":"#6190FF"}]
+                        $data modify storage minecraft:ui generate.selection.lore append value [{"text":"Model: ","italic":false,"color":"gray"},{"text":"$(credit_model)","italic":false,"color":"#6190FF"}]
+                        $data modify storage minecraft:ui generate.selection.lore append value [{"text":"Tooltip: ","italic":false,"color":"gray"},{"text":"$(credit_tooltip)","italic":false,"color":"#6190FF"}]
+                    }
+                }
             }
             $data modify storage minecraft:ui ability.selection.slot$(slot)_id set from storage minecraft:ui generate.selection.ability_id
             $data modify storage minecraft:ui ability.selection.slot$(slot)_name set from storage minecraft:ui generate.selection.product.ability.name
@@ -3131,90 +3178,6 @@ dir generate {
             $data modify storage minecraft:ui ability.selection.slot$(slot)_lore set from storage minecraft:ui generate.selection.lore
             data modify storage minecraft:ui ability.menu.ability_lore set from storage minecraft:ui generate.selection.lore
             data remove storage minecraft:ui generate.selection
-        }
-
-
-        # $data modify storage minecraft:ui generate.selection.subtext set from storage minecraft:ability index.$(ability_id).product.ability.subtext
-        # $data modify storage minecraft:ui generate.selection.ownership_tag set from storage minecraft:ability index.$(ability_id).product.ability.ownership_tag
-        # $data modify storage minecraft:ui generate.selection.equipped_tag set from storage minecraft:ability index.$(ability_id).product.ability.equipped_tag
-
-        # block { with storage minecraft:ui generate.selection
-        #     $data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"$(subtext)","italic":false,"color":"gray"}]
-
-        #     data modify storage minecraft:ui generate.selection.lore append value ""
-
-        #     data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"Ability Ratings","italic":false,"color":"gold"}]
-        #     $block { with storage minecraft:ability index.$(ability_id)
-        #         $data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"O","italic":false,"color":"#e6ecb6"},{"text":"b","italic":false,"color":"#e4eab2"},{"text":"t","italic":false,"color":"#e2e8ae"},{"text":"a","italic":false,"color":"#e0e6ab"},{"text":"i","italic":false,"color":"#dee4a7"},{"text":"n","italic":false,"color":"#dbe3a3"},{"text":"m","italic":false,"color":"#d9e19f"},{"text":"e","italic":false,"color":"#d7df9c"},{"text":"n","italic":false,"color":"#d5dd98"},{"text":"t","italic":false,"color":"#d3db94"},{"text":"\u90A1\u90A1\u90A1\u90A1| ","italic":false,"color":"gray"},{"text":"$(obtainment_rating_1)","italic":false,"color":"$(obtainment_rating_color)"},{"text":"$(obtainment_rating_2)","italic":false,"color":"gray"}]
-        #         $data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"V","italic":false,"color":"#a280ff"},{"text":"e","italic":false,"color":"#9f7cfd"},{"text":"r","italic":false,"color":"#9b79fa"},{"text":"s","italic":false,"color":"#9875f8"},{"text":"a","italic":false,"color":"#9471f5"},{"text":"t","italic":false,"color":"#916ef3"},{"text":"i","italic":false,"color":"#8e6af0"},{"text":"l","italic":false,"color":"#8a66ee"},{"text":"i","italic":false,"color":"#8762eb"},{"text":"t","italic":false,"color":"#835fe9"},{"text":"y","italic":false,"color":"#805be6"},{"text":"\u90A1\u90A1\u90A1\u90A1\u90A1| ","italic":false,"color":"gray"},{"text":"$(versatility_rating_1)","italic":false,"color":"$(versatility_rating_color)"},{"text":"$(versatility_rating_2)","italic":false,"color":"gray"}]
-        #         $data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"D","italic":false,"color":"#ff5542"},{"text":"i","italic":false,"color":"#fb513e"},{"text":"f","italic":false,"color":"#f74d3a"},{"text":"f","italic":false,"color":"#f24a37"},{"text":"i","italic":false,"color":"#ee4633"},{"text":"c","italic":false,"color":"#ea422f"},{"text":"u","italic":false,"color":"#e63e2b"},{"text":"l","italic":false,"color":"#e13b28"},{"text":"t","italic":false,"color":"#dd3724"},{"text":"y","italic":false,"color":"#d93320"},{"text":"\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1| ","italic":false,"color":"gray"},{"text":"$(difficulty_rating_1)","italic":false,"color":"$(difficulty_rating_color)"},{"text":"$(difficulty_rating_2)","italic":false,"color":"gray"}]
-        #     }
-        #     data modify storage minecraft:ui generate.selection.lore append value ""
-        # }
-
-        # data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"Ability Status","italic":false,"color":"gold"}]
-
-        # data merge storage minecraft:ui {generate:{selection:{ownership_text:"No",ownership_color:"EC3232"}}}
-        # data merge storage minecraft:ui {generate:{selection:{equip_text:"No",equip_color:"EC3232"}}}
-        # block { with storage minecraft:ui generate.selection
-        #     $execute if entity @s[tag=$(ownership_tag)] run data merge storage minecraft:ui {generate:{selection:{ownership_text:"Yes",ownership_color:"3cdd31"}}}
-        #     $execute if entity @s[tag=$(equipped_tag)] run data merge storage minecraft:ui {generate:{selection:{equip_text:"Yes",equip_color:"3cdd31"}}}
-        #     block { with storage minecraft:ui generate.selection
-        #         $data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"Ownership: ","italic":false,"color":"gray"},{"text":"$(ownership_text)","italic":false,"color":"#$(ownership_color)"}]
-        #         $data modify storage minecraft:ui generate.selection.lore append value ["",{"text":"Equipped: ","italic":false,"color":"gray"},{"text":"$(equip_text)","italic":false,"color":"#$(equip_color)"}]
-        #     }
-        # }
-
-        # $data modify storage minecraft:ui ability.selection. set from storage minecraft:ui generate.selection.lore
-
-
-
-        block {
-            # $data remove storage minecraft:ability index.$(ability_id).selection_lore
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore set value []
-
-            # # line 1
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"$(subtext) ","italic":false,"color":"gray"}]
-
-            # # line 2
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ""
-
-            # # line 3
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"Ability Ratings","italic":false,"color":"gold"}]
-
-            # # line 4 (obtaiment rating)
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"O","italic":false,"color":"#e6ecb6"},{"text":"b","italic":false,"color":"#e4eab2"},{"text":"t","italic":false,"color":"#e2e8ae"},{"text":"a","italic":false,"color":"#e0e6ab"},{"text":"i","italic":false,"color":"#dee4a7"},{"text":"n","italic":false,"color":"#dbe3a3"},{"text":"m","italic":false,"color":"#d9e19f"},{"text":"e","italic":false,"color":"#d7df9c"},{"text":"n","italic":false,"color":"#d5dd98"},{"text":"t","italic":false,"color":"#d3db94"},{"text":"\u90A1\u90A1\u90A1\u90A1| ","italic":false,"color":"gray"},{"text":"$(obtainment_rating_1)","italic":false,"color":"$(obtainment_rating_color)"},{"text":"$(obtainment_rating_2)","italic":false,"color":"gray"}]
-
-            # # line 5 (versatility rating)
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"V","italic":false,"color":"#a280ff"},{"text":"e","italic":false,"color":"#9f7cfd"},{"text":"r","italic":false,"color":"#9b79fa"},{"text":"s","italic":false,"color":"#9875f8"},{"text":"a","italic":false,"color":"#9471f5"},{"text":"t","italic":false,"color":"#916ef3"},{"text":"i","italic":false,"color":"#8e6af0"},{"text":"l","italic":false,"color":"#8a66ee"},{"text":"i","italic":false,"color":"#8762eb"},{"text":"t","italic":false,"color":"#835fe9"},{"text":"y","italic":false,"color":"#805be6"},{"text":"\u90A1\u90A1\u90A1\u90A1\u90A1| ","italic":false,"color":"gray"},{"text":"$(versatility_rating_1)","italic":false,"color":"$(versatility_rating_color)"},{"text":"$(versatility_rating_2)","italic":false,"color":"gray"}]
-
-            # # line 6 (difficulty rating)
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"D","italic":false,"color":"#ff5542"},{"text":"i","italic":false,"color":"#fb513e"},{"text":"f","italic":false,"color":"#f74d3a"},{"text":"f","italic":false,"color":"#f24a37"},{"text":"i","italic":false,"color":"#ee4633"},{"text":"c","italic":false,"color":"#ea422f"},{"text":"u","italic":false,"color":"#e63e2b"},{"text":"l","italic":false,"color":"#e13b28"},{"text":"t","italic":false,"color":"#dd3724"},{"text":"y","italic":false,"color":"#d93320"},{"text":"\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1\u90A1| ","italic":false,"color":"gray"},{"text":"$(difficulty_rating_1)","italic":false,"color":"$(difficulty_rating_color)"},{"text":"$(difficulty_rating_2)","italic":false,"color":"gray"}]
-
-            # # line 7
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ""
-
-            # # line 8
-            # $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"Ability Status","italic":false,"color":"gold"}]
-
-            # # line 9 (ownership)
-            # $execute if entity @s[tag=ability$(real_path).Ownership] run data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"Ownership: ","italic":false,"color":"gray"},{"text":"Yes","italic":false,"color":"green"}]
-            # $execute unless entity @s[tag=ability$(real_path).Ownership] run data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"Ownership: ","italic":false,"color":"gray"},{"text":"No","italic":false,"color":"red"}]
-
-            # # line 10 (equipped?)
-            # $execute if entity @s[tag=ability$(real_path).User] run data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"Equipped: ","italic":false,"color":"gray"},{"text":"Yes","italic":false,"color":"green"}]
-            # $execute unless entity @s[tag=ability$(real_path).User] run data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"Equipped: ","italic":false,"color":"gray"},{"text":"No","italic":false,"color":"red"}]
-
-            # # line 11/12 (skins & secret interactions)
-            # $execute store result storage minecraft:ability index.$(ability_id).unlocked_skins int 1 run scoreboard players get @s ability$(real_path).UnlockedSkins
-            # $execute store result storage minecraft:ability index.$(ability_id).discovered_interactions int 1 run scoreboard players get @s ability$(real_path).DiscoveredInteractions
-            # $block { with storage minecraft:ability index.$(ability_id)
-            #     $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"Skin(s): ","italic":false,"color":"gray"},{"text":"$(unlocked_skins)","italic":false,"color":"green"},{"text":"/","italic":false,"color":"gray"},{"text":"$(skins)","italic":false,"color":"green"}]
-            #     $data modify storage minecraft:ability index.$(ability_id).selection_lore append value ["",{"text":"Secret Interaction(s): ","italic":false,"color":"gray"},{"text":"$(discovered_interactions)","italic":false,"color":"green"},{"text":"/","italic":false,"color":"gray"},{"text":"$(secret_interactions)","italic":false,"color":"green"}]
-
-            #     $data remove storage minecraft:ability index.$(ability_id).unlocked_skins
-            #     $data remove storage minecraft:ability index.$(ability_id).discovered_interactions
-            # }
         }
     }
 }

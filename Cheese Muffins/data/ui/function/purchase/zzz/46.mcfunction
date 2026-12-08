@@ -1,3 +1,3 @@
 # Generated with MC-Build
 
-$data remove storage minecraft:ui generate.purchase.player.p$(player_id)
+$data merge storage minecraft:ui {generate:{purchase:{request_tag:"[minecraft:custom_data={$(request_tag_insert)}]"}}}

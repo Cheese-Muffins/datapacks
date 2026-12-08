@@ -1,5 +1,4 @@
 # Generated with MC-Build
 
-scoreboard players set @s uiPurchase.Confirm 1
-function ui:purchase/zzz/26 with storage minecraft:ui generate.purchase
-function ui:purchase/zzz/27 with storage minecraft:ui generate.purchase
+$execute if data storage minecraft:ui generate.purchase.player.p$(player_id){ability_id:$(ability_id),product_name:"$(product_name)"} run function ui:purchase/zzz/26
+execute unless entity @s[tag=uiPurchase.SameProduct] run function ui:purchase/zzz/27

@@ -2,7 +2,7 @@
 
 execute store result storage minecraft:cassette play.last_played int 1 run scoreboard players get @s cassettePlay.Last
 scoreboard players reset @s cassettePlay.Duration
-playsound minecraft:cassette.menu.play record @s ~ ~ ~
+playsound minecraft:ui.cassette.play record @s ~ ~ ~
 $execute if score @s uiCassette.SettingsFeedback matches 2 run scoreboard players set @s cassettePlay.FeedbackIncrement $(slot_entry)
 $data merge storage minecraft:cassette {play:{lookup:$(click_id)}}
 $scoreboard players set @s cassettePlay.ID $(click_id)

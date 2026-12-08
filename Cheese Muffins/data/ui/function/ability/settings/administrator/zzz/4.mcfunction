@@ -1,4 +1,5 @@
 # Generated with MC-Build
 
-scoreboard players set #ifelse mcb.internal 1
-function ui:ability/settings/administrator/flip
+execute unless entity @s[tag=abilitySettings.BypassPurchase] run function ui:ability/settings/administrator/zzz/5
+execute if entity @s[tag=abilitySettings.BypassPurchase] unless entity @s[tag=temp] run tag @s remove abilitySettings.BypassPurchase
+tag @s remove temp

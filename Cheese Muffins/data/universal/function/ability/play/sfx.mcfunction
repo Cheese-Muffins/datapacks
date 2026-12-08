@@ -1,9 +1,9 @@
 # Generated with MC-Build
 
+data remove storage minecraft:universal ability.play.sfx
+$data modify storage minecraft:universal ability.play.sfx merge value $(arguments)
+execute unless data storage minecraft:universal ability.play.sfx.objective run data modify storage minecraft:universal ability.play.sfx.objective set value "universalAbility.ID"
+execute unless data storage minecraft:universal ability.play.sfx.volume run data modify storage minecraft:universal ability.play.sfx.volume set value 1
 scoreboard players set .fetchSize traitShrinkray.Size 0
 execute if entity @s[type=minecraft:player] run scoreboard players operation .fetchSize traitShrinkray.Size = @s traitShrinkray.Size
-$data modify storage minecraft:universal ability.play.objective set value "$(objective)"
-execute if entity @s[type=minecraft:item_display] run function universal:ability/play/zzz/16 with storage minecraft:universal ability.play
-$execute unless score .fetchSize traitShrinkray.Size matches 1.. at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 1.00
-$execute if score .fetchSize traitShrinkray.Size matches 1 at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 1.50
-$execute if score .fetchSize traitShrinkray.Size matches 2 at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 0.75
+function universal:ability/play/zzz/16 with storage minecraft:universal ability.play.sfx

@@ -337,7 +337,7 @@ dir ability {
 
             # stable player display & viewmodels
             block { with storage minecraft:universal ability.play.animation
-                execute if entity @s[tag=aj.global.root] unless entity @s[tag=universalAbility.VFX] run block { with storage minecraft:universal ability.play.animation
+                execute if entity @s[tag=aj.global.root] unless entity @s[tag=universalAbility.VFX] unless data storage minecraft:universal ability.play.animation{interrupt_viewmodel:1b} run block { with storage minecraft:universal ability.play.animation
                     $execute unless data storage minecraft:universal ability.play.animation{force_skin:1b} run function universal:ability/stable_player_display/apply {arguments:{branch:"$(rig)"}}
                     $execute if data storage minecraft:universal ability.play.animation{force_skin:1b} run function universal:ability/stable_player_display/apply {arguments:{branch:"$(rig)",force_skin:1b}}
                 }
@@ -366,22 +366,27 @@ dir ability {
         }
 
         function sfx {
-            # function universal:ability/play/sfx {sfx:"minecraft:ability.the_world.toggle.spawn",selector:"@a",volume:1,objective:"universalAbility.ID"}
+            # function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.the_world.toggle.spawn",selector:"@a"}}
+            data remove storage minecraft:universal ability.play.sfx
+            $data modify storage minecraft:universal ability.play.sfx merge value $(arguments)
+            execute unless data storage minecraft:universal ability.play.sfx.objective run data modify storage minecraft:universal ability.play.sfx.objective set value "universalAbility.ID"
+            execute unless data storage minecraft:universal ability.play.sfx.volume run data modify storage minecraft:universal ability.play.sfx.volume set value 1
 
             scoreboard players set .fetchSize traitShrinkray.Size 0
+
             execute if entity @s[type=minecraft:player] run scoreboard players operation .fetchSize traitShrinkray.Size = @s traitShrinkray.Size
+            block { with storage minecraft:universal ability.play.sfx
+                execute if entity @s[type=minecraft:item_display] run block { with storage minecraft:universal ability.play.sfx
+                    $execute store result storage minecraft:universal ability.play.sfx.id int 1 run scoreboard players get @s $(objective)
 
-            $data modify storage minecraft:universal ability.play.objective set value "$(objective)"
-            execute if entity @s[type=minecraft:item_display] run block { with storage minecraft:universal ability.play
-                $execute store result storage minecraft:universal ability.play.id int 1 run scoreboard players get @s $(objective)
-                block { with storage minecraft:universal ability.play
-                    $execute as @p[scores={$(objective)=$(id)}] run scoreboard players operation .fetchSize traitShrinkray.Size = @s traitShrinkray.Size
+                    block { with storage minecraft:universal ability.play.sfx
+                        $execute as @p[scores={$(objective)=$(id)}] run scoreboard players operation .fetchSize traitShrinkray.Size = @s traitShrinkray.Size
+                    }
                 }
+                $execute unless score .fetchSize traitShrinkray.Size matches 1.. at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 1.00
+                $execute if score .fetchSize traitShrinkray.Size matches 1 at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 1.50
+                $execute if score .fetchSize traitShrinkray.Size matches 2 at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 0.75
             }
-
-            $execute unless score .fetchSize traitShrinkray.Size matches 1.. at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 1.00
-            $execute if score .fetchSize traitShrinkray.Size matches 1 at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 1.50
-            $execute if score .fetchSize traitShrinkray.Size matches 2 at @s run playsound $(sfx) player $(selector) ~ ~ ~ $(volume) 0.75
         }
 
         function viewmodel {

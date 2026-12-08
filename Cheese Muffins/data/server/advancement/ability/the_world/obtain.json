@@ -1,0 +1,27 @@
+{
+  "parent": "server:ability_tome",
+  "display": {
+    "icon": {
+      "id": "minecraft:phantom_membrane",
+      "components": {
+        "minecraft:item_model": "minecraft:interactables/ability/the_world/skin_default"
+      }
+    },
+    "title": "Ruler of Time",
+    "description": "This is the greatest high!",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "requirement"
+    ]
+  ]
+}

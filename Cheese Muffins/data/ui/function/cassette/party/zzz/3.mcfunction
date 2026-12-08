@@ -1,3 +1,3 @@
 # Generated with MC-Build
 
-playsound minecraft:cassette.ui.error record @s ~ ~ ~ 1
+playsound minecraft:ui.error record @s ~ ~ ~ 1

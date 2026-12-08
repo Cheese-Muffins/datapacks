@@ -1,6 +1,4 @@
 # Generated with MC-Build
 
-$execute if data storage minecraft:ability index.$(ability_id).product.$(product_name).items.request1 run function ui:purchase/zzz/30 with storage minecraft:ui generate.purchase
-$execute if data storage minecraft:ability index.$(ability_id).product.$(product_name).items.request2 run function ui:purchase/zzz/34 with storage minecraft:ui generate.purchase
-$execute if data storage minecraft:ability index.$(ability_id).product.$(product_name).items.request3 run function ui:purchase/zzz/38 with storage minecraft:ui generate.purchase
-$execute if data storage minecraft:ability index.$(ability_id).product.$(product_name).items.request4 run function ui:purchase/zzz/42 with storage minecraft:ui generate.purchase
+$data modify storage minecraft:ui generate.purchase.player.p$(player_id).ability_id set value $(ability_id)
+$data modify storage minecraft:ui generate.purchase.player.p$(player_id).product_name set value "$(product_name)"

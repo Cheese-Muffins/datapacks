@@ -29,3 +29,4 @@ execute store result storage minecraft:ui generate.selection.skin_owned int 1 ru
 function ui:generate/zzz/53 with storage minecraft:ui generate.selection
 scoreboard players reset .skinTotal uiAbility.SelectionBroad
 scoreboard players reset .skinOwnership uiAbility.SelectionBroad
+execute if entity @s[tag=abilitySettings.Credits] run function ui:generate/zzz/54
