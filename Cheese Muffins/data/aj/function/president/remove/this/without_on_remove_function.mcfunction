@@ -5,6 +5,6 @@ execute store result storage animated_java:temp args.id int 1 run scoreboard pla
 function animated_java:global/data_manager/read with storage animated_java:temp args
 function animated_java:global/remove/entity_stack_by_uuid with storage animated_java:temp entry.data.locators.mount
 function animated_java:global/remove/entity_stack_by_uuid with storage animated_java:temp entry.data.locators.text_location
-execute unless data storage animated_java:temp {entry:{data:{rig_hash: 'bc87ff56c0c6dbbc51f45549c2fb1087014efb9c266df4277f4be590928af3bb'}}} run function animated_java:global/remove/outdated_rig
+execute unless data storage animated_java:temp {entry:{data:{rig_hash: '5be93c01cf45876e17b92c29c0bdf78ae6282fb24803090ea03a76a86873d625'}}} run function animated_java:global/remove/outdated_rig
 function aj:president/remove/this/zzz/0 with storage animated_java:temp entry.data.uuids_by_name
 function animated_java:global/remove/entity_stack

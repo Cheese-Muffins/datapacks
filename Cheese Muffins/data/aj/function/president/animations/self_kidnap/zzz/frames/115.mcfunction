@@ -29,7 +29,7 @@ $data merge entity $(left_leg) {transformation: [0f,0f,0f,0f,0f,0f,0f,-5121.7501
 $data merge entity $(leggings_lower_r) {transformation: [0f,0f,0f,0f,0f,0f,0f,-1.7501f,0f,0f,0f,0f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
 $data merge entity $(boots_r) {transformation: [0f,0f,0f,0f,0f,0f,0f,-1.7501f,0f,0f,0f,0f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
 $data merge entity $(lower_left_leg) {transformation: [0f,0f,0f,0f,0f,0f,0f,-10241.7501f,0f,0f,0f,0f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
-data modify storage animated_java:temp entry.data merge value {"locators":{"mount":{"px":0,"py":-1.7501,"pz":0,"ry":12.9264,"rx":-14.6364}}}
+data modify storage animated_java:temp entry.data merge value {"locators":{"mount":{"px":0,"py":-1.7501,"pz":0,"ry":0,"rx":0}}}
 # Data Manager: Prepare for Read / Write
 execute store result storage animated_java:temp args.id int 1 run scoreboard players get @s aj.id
 # Data Manager: Write

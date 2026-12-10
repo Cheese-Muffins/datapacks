@@ -1,4 +1,5 @@
 # Generated with MC-Build
 
-scoreboard players set #ifelse mcb.internal 1
-tp @s ^ ^ ^
+tp @s ~ ~ ~
+tag @s add abilityPresident.KidnapGrounded
+scoreboard players set @s abilityPresident.KidnapGravity 0

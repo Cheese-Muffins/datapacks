@@ -3,5 +3,5 @@ execute positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/s
 execute positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/self_kidnap/zzz/frames/118_locator_constant
 execute positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/self_kidnap/zzz/frames/118_locator_global
 execute positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/self_kidnap/zzz/frames/118_locator_sfx
-$execute as $(mount) positioned ^0 ^-1.7501 ^0 rotated ~12.9264 ~-14.6364 run function aj:president/animations/self_kidnap/zzz/frames/118_locator_mount
+$execute as $(mount) positioned ^0 ^-1.7501 ^0 rotated ~0 ~0 run function aj:president/animations/self_kidnap/zzz/frames/118_locator_mount
 $execute as $(text_location) positioned ^0 ^0.4999 ^0 rotated ~0 ~0 run function aj:president/animations/self_kidnap/zzz/frames/118_locator_text_location

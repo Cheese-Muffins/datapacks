@@ -3,5 +3,5 @@ execute positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/r
 execute positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/refreshments/zzz/frames/24_locator_constant
 execute positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/refreshments/zzz/frames/24_locator_global
 execute positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/refreshments/zzz/frames/24_locator_sfx
-$execute as $(mount) positioned ^0 ^-1.0562 ^0 rotated ~0 ~0 run function aj:president/animations/refreshments/zzz/frames/24_locator_mount
+$execute as $(mount) positioned ^0 ^-0.875 ^0 rotated ~0 ~0 run function aj:president/animations/refreshments/zzz/frames/24_locator_mount
 $execute as $(text_location) positioned ^0 ^0.5 ^0 rotated ~0 ~0 run function aj:president/animations/refreshments/zzz/frames/24_locator_text_location

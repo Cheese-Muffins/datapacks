@@ -1746,13 +1746,16 @@ dir president {
         scoreboard objectives add abilityPresident.PassiveEndure dummy
         scoreboard objectives add abilityPresident.KidnapLeap dummy
         scoreboard objectives add abilityPresident.KidnapGravity dummy
+        scoreboard objectives add abilityPresident.KidnapMotionX dummy
+        scoreboard objectives add abilityPresident.KidnapMotionY dummy
+        scoreboard objectives add abilityPresident.KidnapMotionZ dummy
 
         
 
         # Move 1 #
             # Kidnap #
             function universal:ability/setup/cooldown/10x {name:"President_Kidnap",storage:"president",path:"1a",move:1,cooldown:1}
-            function universal:ability/setup/variables {ability:"president",name:"kidnap",variables:{}}
+            function universal:ability/setup/variables {ability:"president",name:"kidnap",variables:{movement:0.5,gravity:7.81}}
             # Self Kidnap #
             function universal:ability/setup/cooldown/10x {name:"President_SelfKidnap",storage:"president",path:"1b",move:1,cooldown:1}
             function universal:ability/setup/variables {ability:"president",name:"self_kidnap",variables:{}}
@@ -1816,6 +1819,7 @@ dir president {
                 function root {
                     execute if score @s universalAbility.MoveCooldown1 matches 1.. run function universal:error_messages/setup {id:1}
                     execute if entity @s[tag=universalAbility.Animating] run function universal:error_messages/setup {id:2}
+                    execute unless predicate universal:flags/grounded run function universal:error_messages/setup {id:3}
                     function universal:error_messages/constant
 
                     scoreboard players set @s universalAbility.HotbarSlot 1
@@ -1841,83 +1845,136 @@ dir president {
 
                 dir leap {
                     function main {
-                        execute store result storage minecraft:ability president.kidnap.endure int 1 run scoreboard players get @s abilityPresident.PassiveEndure
-                        block { with storage minecraft:ability president.kidnap
-                            $scoreboard players set .speed_bonus abilityPresident.KidnapLeap $(endure)
-                            function universal:math/multiply {value:4,score:".speed_bonus",objective:"abilityPresident.KidnapLeap"}
+                        execute store result score .previousX abilityPresident.KidnapLeap run data get entity @s Pos[0] 1000
+                        execute store result score .previousY abilityPresident.KidnapLeap run data get entity @s Pos[1] 1000
+                        execute store result score .previousZ abilityPresident.KidnapLeap run data get entity @s Pos[2] 1000
 
-                            scoreboard players set .speed abilityPresident.KidnapLeap 50
-                            scoreboard players operation .speed abilityPresident.KidnapLeap += .speed_bonus abilityPresident.KidnapLeap
-                            
-                            execute store result storage minecraft:ability president.kidnap.speed double 0.001 run scoreboard players get .speed abilityPresident.KidnapLeap
-                        }
-                        function ability:president/moves/1/kidnap/leap/recursive with storage minecraft:ability president.kidnap 
-                        scoreboard players reset .distance abilityPresident.KidnapLeap
-                        tag @s remove abilityPresident.KidnapGravityCorrected
+                        function universal:fetch/variable/main {arguments:{ability:"president",move:"kidnap",name:"movement",write_score:1b,objective:"abilityPresident.KidnapLeap",target:".speed",scale:1000}}
+                        function universal:fetch/variable/main {arguments:{ability:"president",move:"kidnap",name:"gravity",write_score:1b,objective:"abilityPresident.KidnapGravity",target:".acceleration",scale:10}}
+
+                        execute at @s run function ability:president/moves/1/kidnap/leap/environment
+                        tag @s remove abilityPresident.KidnapWall
+                        execute unless entity @s[tag=abilityPresident.StopMovement] at @s rotated ~ 0 run function ability:president/moves/1/kidnap/leap/recursive
+                        execute at @s run function ability:president/moves/1/kidnap/leap/environment
+                        execute at @s run function ability:president/moves/1/kidnap/leap/gravity
+
+                        execute store result score @s abilityPresident.KidnapMotionX run data get entity @s Pos[0] 1000
+                        execute store result score @s abilityPresident.KidnapMotionY run data get entity @s Pos[1] 1000
+                        execute store result score @s abilityPresident.KidnapMotionZ run data get entity @s Pos[2] 1000
+                        scoreboard players operation @s abilityPresident.KidnapMotionX -= .previousX abilityPresident.KidnapLeap
+                        scoreboard players operation @s abilityPresident.KidnapMotionY -= .previousY abilityPresident.KidnapLeap
+                        scoreboard players operation @s abilityPresident.KidnapMotionZ -= .previousZ abilityPresident.KidnapLeap
+                        execute if entity @s[tag=abilityPresident.KidnapGrounded] run scoreboard players set @s abilityPresident.KidnapMotionY 0
                     }
 
                     function recursive {
-                        scoreboard players add .distance abilityPresident.KidnapLeap 1
-
-                        # if = not solid (air / pass-through)
-                        # unless = solid block
-
-                        execute if block ^ ^-0.1 ^ #ability:president/kidnap_leap run {
-                            # not solid ground
-                            scoreboard players add @s abilityPresident.KidnapGravity 1
-
-                            # max grav
-                            execute if score @s abilityPresident.KidnapGravity matches 250.. run {
-                                scoreboard players set @s abilityPresident.KidnapGravity 250
-                            }
-
-                            scoreboard players operation .Math abilityPresident.KidnapGravity = @s abilityPresident.KidnapGravity
-                            scoreboard players operation .Math abilityPresident.KidnapGravity *= @s abilityPresident.KidnapGravity
-
-                            execute store result storage minecraft:ability president.kidnap.fall double 0.00025 run scoreboard players get .Math abilityPresident.KidnapGravity
+                        execute unless entity @s[tag=abilityPresident.KidnapWall] if score .speed abilityPresident.KidnapLeap matches 1.. run {
+                            scoreboard players operation .step abilityPresident.KidnapLeap = .speed abilityPresident.KidnapLeap
+                            execute if score .step abilityPresident.KidnapLeap matches 51.. run scoreboard players set .step abilityPresident.KidnapLeap 50
+                            execute store result storage minecraft:ability president.kidnap.step double 0.001 run scoreboard players get .step abilityPresident.KidnapLeap
                             block { with storage minecraft:ability president.kidnap
-                                $execute positioned ^ ^-$(fall) ^ run {
-                                    execute if block ~ ~ ~ #ability:president/kidnap_leap run tp @s ^ ^ ^
-                                    execute unless block ~ ~ ~ #ability:president/kidnap_leap unless entity @s[tag=abilityPresident.KidnapGravityCorrected] run function ability:president/moves/1/kidnap/leap/y_correct
-                                }
+                                $execute positioned ^ ^ ^$(step) run function ability:president/moves/1/kidnap/leap/collision
                             }
-                            data remove storage minecraft:ability president.kidnap.fall
-                        } else execute unless entity @s[tag=abilityPresident.StopMovement] run {
-                            # solid ground
-                            execute if block ^ ^ ^0.5 #ability:president/kidnap_leap if block ^ ^1 ^0.5 #ability:president/kidnap_leap run {
-                                tp @s ^ ^ ^
-                            } else execute unless block ^ ^ ^0.5 #ability:president/kidnap_leap if block ^ ^1 ^0.5 #ability:president/kidnap_leap unless entity @s[tag=abilityPresident.KidnapGravityCorrected] positioned ^ ^ ^0.5 run {
-                                function ability:president/moves/1/kidnap/leap/y_correct
-                            } else execute unless block ^ ^ ^0.5 #ability:president/kidnap_leap unless block ^ ^1 ^0.5 #ability:president/kidnap_leap run {
-                                function ability:president/moves/1/kidnap/leap/end
-                            }
-
-                            # reset gravity when ground is hit
-                            scoreboard players reset @s abilityPresident.KidnapGravity
+                            scoreboard players operation .speed abilityPresident.KidnapLeap -= .step abilityPresident.KidnapLeap
+                            execute if score .speed abilityPresident.KidnapLeap matches 1.. unless entity @s[tag=abilityPresident.KidnapWall] at @s rotated ~ 0 run function ability:president/moves/1/kidnap/leap/recursive
                         }
-                        $execute if score .distance abilityPresident.KidnapLeap matches ..7 positioned ^ ^ ^$(speed) rotated ~ ~ unless entity @s[tag=abilityPresident.KidnapWall] run function ability:president/moves/1/kidnap/leap/recursive with storage minecraft:ability president.kidnap
+                    }
+
+                    function collision {
+                        execute if block ~ ~ ~ #ability:president/kidnap_leap if block ~ ~1 ~ #ability:president/kidnap_leap run tp @s ~ ~ ~
+                        execute unless block ~ ~ ~ #ability:president/kidnap_leap run {
+                            execute if entity @s[tag=abilityPresident.KidnapGrounded] if block ~ ~1 ~ #ability:president/kidnap_leap if block ~ ~2 ~ #ability:president/kidnap_leap run tp @s ~ ~1 ~
+                            execute unless entity @s[tag=abilityPresident.KidnapGrounded] run function ability:president/moves/1/kidnap/leap/end
+                            execute unless block ~ ~1 ~ #ability:president/kidnap_leap run function ability:president/moves/1/kidnap/leap/end
+                            execute unless block ~ ~2 ~ #ability:president/kidnap_leap run function ability:president/moves/1/kidnap/leap/end
+                        }
+                        execute if block ~ ~ ~ #ability:president/kidnap_leap unless block ~ ~1 ~ #ability:president/kidnap_leap run function ability:president/moves/1/kidnap/leap/end
+                        execute at @s run function ability:president/moves/1/kidnap/leap/environment
+                    }
+
+                    function environment {
+                        tag @s remove abilityPresident.KidnapGrounded
+                        tag @s remove abilityPresident.KidnapInWater
+                        execute unless block ~ ~-0.05 ~ #ability:president/kidnap_leap run tag @s add abilityPresident.KidnapGrounded
+                        execute if block ~ ~ ~ minecraft:water run tag @s add abilityPresident.KidnapInWater
+                        execute if block ~ ~0.5 ~ minecraft:water run tag @s add abilityPresident.KidnapInWater
+                    }
+
+                    function gravity {
+                        execute if entity @s[tag=abilityPresident.KidnapGrounded] run scoreboard players set @s abilityPresident.KidnapGravity 0
+                        execute unless entity @s[tag=abilityPresident.KidnapGrounded] run {
+                            scoreboard players operation .accelerationTick abilityPresident.KidnapGravity = .acceleration abilityPresident.KidnapGravity
+
+                            execute if entity @s[tag=abilityPresident.KidnapInWater] run function universal:math/divide {value:4,score:".accelerationTick",objective:"abilityPresident.KidnapGravity"}
+
+                            scoreboard players operation @s abilityPresident.KidnapGravity += .accelerationTick abilityPresident.KidnapGravity
+
+                            execute unless entity @s[tag=abilityPresident.KidnapInWater] if score @s abilityPresident.KidnapGravity matches 3901.. run scoreboard players set @s abilityPresident.KidnapGravity 3900
+                            execute if entity @s[tag=abilityPresident.KidnapInWater] if score @s abilityPresident.KidnapGravity matches 151.. run scoreboard players set @s abilityPresident.KidnapGravity 150
+
+                            scoreboard players operation .fall abilityPresident.KidnapGravity = @s abilityPresident.KidnapGravity
+                            execute if score .fall abilityPresident.KidnapGravity matches 1.. at @s run function ability:president/moves/1/kidnap/leap/gravity_step
+                        }
+                    }
+
+                    function gravity_step {
+                        scoreboard players operation .step abilityPresident.KidnapGravity = .fall abilityPresident.KidnapGravity
+                        execute if score .step abilityPresident.KidnapGravity matches 51.. run scoreboard players set .step abilityPresident.KidnapGravity 50
+                        execute store result storage minecraft:ability president.kidnap.fall double 0.001 run scoreboard players get .step abilityPresident.KidnapGravity
+                        block { with storage minecraft:ability president.kidnap
+                            $execute positioned ~ ~-$(fall) ~ run {
+                                execute if block ~ ~ ~ #ability:president/kidnap_leap run tp @s ~ ~ ~
+                                execute unless block ~ ~ ~ #ability:president/kidnap_leap run function ability:president/moves/1/kidnap/leap/y_correct
+                            }
+                        }
+                        scoreboard players operation .fall abilityPresident.KidnapGravity -= .step abilityPresident.KidnapGravity
+                        execute at @s run function ability:president/moves/1/kidnap/leap/environment
+                        execute if score .fall abilityPresident.KidnapGravity matches 1.. unless entity @s[tag=abilityPresident.KidnapGrounded] at @s run function ability:president/moves/1/kidnap/leap/gravity_step
                     }
 
                     function y_correct {
                         execute if block ~ ~ ~ #ability:president/kidnap_leap run {
                             tp @s ~ ~ ~
-                            tag @s add abilityPresident.KidnapGravityCorrected
+                            tag @s add abilityPresident.KidnapGrounded
+                            scoreboard players set @s abilityPresident.KidnapGravity 0
                         }
                         execute unless block ~ ~ ~ #ability:president/kidnap_leap positioned ~ ~0.01 ~ run function ability:president/moves/1/kidnap/leap/y_correct
                     }
 
+                    function finish {
+                        scoreboard players add @s abilityPresident.KidnapMotionX 0
+                        scoreboard players add @s abilityPresident.KidnapMotionY 0
+                        scoreboard players add @s abilityPresident.KidnapMotionZ 0
+
+                        execute store result storage minecraft:ability president.kidnap.motion.x double 0.001 run scoreboard players get @s abilityPresident.KidnapMotionX
+                        execute store result storage minecraft:ability president.kidnap.motion.y double 0.001 run scoreboard players get @s abilityPresident.KidnapMotionY
+                        execute store result storage minecraft:ability president.kidnap.motion.z double 0.001 run scoreboard players get @s abilityPresident.KidnapMotionZ
+                        execute store result storage minecraft:ability president.kidnap.motion.id int 1 run scoreboard players get @s universalAbility.ID
+
+                        block { with storage minecraft:ability president.kidnap.motion
+                            execute store result storage minecraft:ability president.kidnap.id int 1 run scoreboard players get @s universalAbility.ID
+                            block { with storage minecraft:ability president.kidnap
+                                $execute as @p[tag=abilityPresident.User,scores={universalAbility.ID=$(id)}] at @n[type=minecraft:item_display,tag=aj.president.locator.mount,scores={universalAbility.ID=$(id)}] run block { with storage minecraft:ability president.kidnap
+                                    ride @s dismount
+                                    tp @s ~ ~-0.55 ~
+                                    function universal:ability/control/mount/player {arguments:{mount_tag:"aj.president.root",user_tag:"abilityPresident.User"}}
+                                }
+                            }
+                            $execute at @s as @p[scores={universalAbility.ID=$(id)}] run motion set @s $(x) $(y) $(z)
+                        }
+
+                        tag @s remove abilityPresident.KidnapWall
+                        tag @s remove abilityPresident.KidnapGrounded
+                        tag @s remove abilityPresident.KidnapInWater
+                        scoreboard players reset @s abilityPresident.KidnapGravity
+                        scoreboard players reset @s abilityPresident.KidnapMotionX
+                        scoreboard players reset @s abilityPresident.KidnapMotionY
+                        scoreboard players reset @s abilityPresident.KidnapMotionZ
+                        data remove storage minecraft:ability president.kidnap.motion
+                    }
+
                     function end {
                         tag @s add abilityPresident.KidnapWall
-                    }
-                }
-
-                function adjust {
-                    execute store result storage minecraft:ability president.kidnap.id int 1 run scoreboard players get @s universalAbility.ID
-                    block { with storage minecraft:ability president.kidnap
-                        $execute as @p[tag=abilityPresident.User,scores={universalAbility.ID=$(id)}] at @n[type=minecraft:item_display,tag=aj.president.root,scores={universalAbility.ID=$(id)}] run block { with storage minecraft:ability president.kidnap
-                            ride @s dismount
-                            tp @s ~ ~ ~
-                        }
                     }
                 }
             }

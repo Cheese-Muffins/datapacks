@@ -4,8 +4,11 @@ scoreboard objectives add abilityPresident.PocketID dummy
 scoreboard objectives add abilityPresident.PassiveEndure dummy
 scoreboard objectives add abilityPresident.KidnapLeap dummy
 scoreboard objectives add abilityPresident.KidnapGravity dummy
+scoreboard objectives add abilityPresident.KidnapMotionX dummy
+scoreboard objectives add abilityPresident.KidnapMotionY dummy
+scoreboard objectives add abilityPresident.KidnapMotionZ dummy
 function universal:ability/setup/cooldown/10x {name:"President_Kidnap",storage:"president",path:"1a",move:1,cooldown:1}
-function universal:ability/setup/variables {ability:"president",name:"kidnap",variables:{}}
+function universal:ability/setup/variables {ability:"president",name:"kidnap",variables:{movement:0.5,gravity:7.81}}
 function universal:ability/setup/cooldown/10x {name:"President_SelfKidnap",storage:"president",path:"1b",move:1,cooldown:1}
 function universal:ability/setup/variables {ability:"president",name:"self_kidnap",variables:{}}
 function universal:ability/setup/cooldown/10x {name:"President_ShakeKey",storage:"president",path:"2a",move:2,cooldown:1}

@@ -11,9 +11,4 @@ $data merge entity $(key) {transformation: [0.0099f,-0.6777f,-0.7353f,-0.3296f,-
 $data merge entity $(chestplate_arm_l) {transformation: [-0.4123f,0.1314f,-1.0655f,0.4108f,0.9894f,0.4895f,-0.3225f,-0.2309f,0.4167f,-1.0323f,-0.2885f,-0.4751f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
 $data merge entity $(left_arm) {transformation: [-0.9265f,0.1142f,0.3586f,0.3443f,-0.2805f,0.4257f,-0.8603f,-2048.4785f,-0.2509f,-0.8977f,-0.3623f,0.047f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
 $data merge entity $(left_forearm) {transformation: [-0.9265f,0.3685f,0.0763f,0.3146f,-0.2805f,-0.5411f,-0.7928f,-7168.5893f,-0.2509f,-0.7559f,0.6047f,0.2805f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
-data modify storage animated_java:temp entry.data merge value {"locators":{"mount":{"px":0,"py":-1.0562,"pz":0,"ry":4.24,"rx":2.12}}}
-# Data Manager: Prepare for Read / Write
-execute store result storage animated_java:temp args.id int 1 run scoreboard players get @s aj.id
-# Data Manager: Write
-function animated_java:global/data_manager/write with storage animated_java:temp args
 execute unless entity @s[tag=aj.transforms_only] positioned ^0 ^0 ^0 rotated ~0 ~0 run function aj:president/animations/refreshments/zzz/frames/17_locator_constant

@@ -3,6 +3,7 @@
 	"values": [
 		"aj:billy_vfx/on_load",
 		"aj:billy/on_load",
+		"aj:president_viewmodel/on_load",
 		"aj:president/on_load",
 		"aj:shrinkray_vfx/on_load",
 		"aj:shrinkray_viewmodel/on_load",
