@@ -18,3 +18,6 @@ $data merge entity $(upper_right) { transformation: [1.3633f,0f,0f,-0.875f,0f,1.
 $data merge entity $(lower_left) { transformation: [1f,0f,0f,0.875f,0f,1f,0f,0.815f,0f,0f,1f,0.4594f,0f,0f,0f,1f], start_interpolation: -1 }
 $data merge entity $(upper_left) { transformation: [1.3633f,0f,0f,0.875f,0f,1.3633f,0f,0.7675f,0f,0f,1.3633f,0.4594f,0f,0f,0f,1f], start_interpolation: -1 }
 $data merge entity $(lower_right) { transformation: [1f,0f,0f,-0.875f,0f,1f,0f,0.815f,0f,0f,1f,0.4594f,0f,0f,0f,1f], start_interpolation: -1 }
+$data merge entity $(glow) { transformation: [1.8708f,0f,0f,0f,0f,1.8708f,0f,-0.025f,0f,0f,1.8708f,-0.7812f,0f,0f,0f,1f], start_interpolation: -1 }
+$data merge entity $(wardrobe_exit) { transformation: [-3.6667f,0f,0f,0f,0f,3.6667f,0f,2.625f,0f,0f,-3.6667f,0f,0f,0f,0f,1f], start_interpolation: -1 }
+$data merge entity $(emit) { transformation: [-3.6667f,0f,0f,0f,0f,3.6667f,0f,2.75f,0f,0f,-3.6667f,0f,0f,0f,0f,1f], start_interpolation: -1 }

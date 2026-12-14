@@ -4,4 +4,5 @@ execute store result storage animated_java:temp args.id int 1 run scoreboard pla
 # Data Manager: Read
 function animated_java:global/data_manager/read with storage animated_java:temp args
 function aj:president_decor/variants/rug_table/zzz/0 with storage animated_java:temp entry.data.uuids_by_name
+function aj:president_decor/as_interaction {name:'dresser',command:"kill @s[type=minecraft:interaction]"}
 return 1

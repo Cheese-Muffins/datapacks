@@ -18,3 +18,6 @@ $execute as $(upper_right) run function aj:president_decor/variants/default/zzz/
 $execute as $(lower_left) run function aj:president_decor/variants/default/zzz/apply_to_node_lower_left
 $execute as $(upper_left) run function aj:president_decor/variants/default/zzz/apply_to_node_upper_left
 $execute as $(lower_right) run function aj:president_decor/variants/default/zzz/apply_to_node_lower_right
+$execute as $(glow) run function aj:president_decor/variants/default/zzz/apply_to_node_glow
+$execute as $(wardrobe_exit) run function aj:president_decor/variants/default/zzz/apply_to_node_wardrobe_exit
+$execute as $(emit) run function aj:president_decor/variants/default/zzz/apply_to_node_emit

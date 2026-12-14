@@ -36,6 +36,7 @@ scoreboard objectives add universalAbility.MoveSplit8 dummy
 scoreboard objectives add universalAbility.MoveTrigger8 dummy
 scoreboard objectives add universalAbility.AwakeningDuration dummy
 scoreboard objectives add universalAbility.ID dummy
+scoreboard objectives add universalAbility.ScenarioActive dummy
 scoreboard objectives add universalAbility.EquippedID dummy
 scoreboard objectives add universalAbility.EquippedSkinID dummy
 scoreboard objectives add universalAbility.MoveCooldownMath dummy

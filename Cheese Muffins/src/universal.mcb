@@ -23,6 +23,7 @@ function on_load minecraft:load{
     }
     scoreboard objectives add universalAbility.AwakeningDuration dummy
     scoreboard objectives add universalAbility.ID dummy
+    scoreboard objectives add universalAbility.ScenarioActive dummy
     scoreboard objectives add universalAbility.EquippedID dummy
     scoreboard objectives add universalAbility.EquippedSkinID dummy
     scoreboard objectives add universalAbility.MoveCooldownMath dummy
@@ -954,6 +955,7 @@ dir ability {
                 execute unless score @s universalAbility.ID matches 1.. run {
                     scoreboard players add .global universalAbility.ID 1
                     scoreboard players operation @s universalAbility.ID = .global universalAbility.ID
+                    scoreboard players operation @s abilityPresident.PocketID = .global universalAbility.ID
 
                     function universal:fetch/username {storage:"minecraft:ability",path:"username"}
                     block { with storage minecraft:ability

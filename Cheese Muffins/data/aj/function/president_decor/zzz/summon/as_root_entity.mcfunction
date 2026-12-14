@@ -12,7 +12,7 @@ function animated_java:global/data_manager/read with storage animated_java:temp 
 data modify storage animated_java:temp entry.data.uuids append from storage animated_java:gu out
 data modify storage animated_java:temp entry.data.root_uuid set from storage animated_java:gu out
 data modify storage animated_java:temp entry.data.blueprint_id set value "aj:president_decor"
-data modify storage animated_java:temp entry.data.rig_hash set value "b68008b8174c41a8244fc9926588e3d25987195b620a94060e2620edf1e923c9"
+data modify storage animated_java:temp entry.data.rig_hash set value "59778ff7f745f8ef0082c51d251ae347cfba01d63f6e47713baa05624809ca75"
 tp @s ~ ~ ~ ~ ~
 summon minecraft:interaction ^0 ^0 ^0 { Tags:["aj.global.bone.door.child","aj.global.bone.door.child.interaction","aj.global.bone.door.decendant","aj.global.bone.door.decendant.interaction","aj.global.bone.door.tree","aj.global.bone.wardrobe.decendant","aj.global.bone.wardrobe.decendant.interaction","aj.global.bone.wardrobe.tree","aj.global.entity","aj.global.interaction","aj.global.node","aj.global.node.dresser","aj.new","aj.president_decor.bone.door.child","aj.president_decor.bone.door.child.interaction","aj.president_decor.bone.door.decendant","aj.president_decor.bone.door.decendant.interaction","aj.president_decor.bone.door.tree","aj.president_decor.bone.wardrobe.decendant","aj.president_decor.bone.wardrobe.decendant.interaction","aj.president_decor.bone.wardrobe.tree","aj.president_decor.entity","aj.president_decor.interaction","aj.president_decor.interaction.dresser","aj.president_decor.node","aj.president_decor.node.dresser"], response: true, width: 1.875f, height: 3f, }
 execute as @n[ type=minecraft:interaction, tag=aj.president_decor.interaction.dresser, tag=aj.new, distance=..1 ] run function aj:president_decor/zzz/summon/as_interaction/dresser
@@ -76,6 +76,15 @@ data modify storage animated_java:temp entry.data.uuids_by_name.upper_left set f
 execute on passengers if entity @s[tag=aj.president_decor.node.lower_right] run function aj:president_decor/zzz/summon/as_node/lower_right
 data modify storage animated_java:temp entry.data.uuids append from storage animated_java:gu out
 data modify storage animated_java:temp entry.data.uuids_by_name.lower_right set from storage animated_java:gu out
+execute on passengers if entity @s[tag=aj.president_decor.node.glow] run function aj:president_decor/zzz/summon/as_node/glow
+data modify storage animated_java:temp entry.data.uuids append from storage animated_java:gu out
+data modify storage animated_java:temp entry.data.uuids_by_name.glow set from storage animated_java:gu out
+execute on passengers if entity @s[tag=aj.president_decor.node.wardrobe_exit] run function aj:president_decor/zzz/summon/as_node/wardrobe_exit
+data modify storage animated_java:temp entry.data.uuids append from storage animated_java:gu out
+data modify storage animated_java:temp entry.data.uuids_by_name.wardrobe_exit set from storage animated_java:gu out
+execute on passengers if entity @s[tag=aj.president_decor.node.emit] run function aj:president_decor/zzz/summon/as_node/emit
+data modify storage animated_java:temp entry.data.uuids append from storage animated_java:gu out
+data modify storage animated_java:temp entry.data.uuids_by_name.emit set from storage animated_java:gu out
 # Data Manager: Write
 function animated_java:global/data_manager/write with storage animated_java:temp args
 function aj:president_decor/zzz/set_default_pose

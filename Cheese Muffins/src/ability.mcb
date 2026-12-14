@@ -24,11 +24,17 @@ dir tick {
 
     dir scenario {
         function index {
-            execute if entity @s[tag=scenarioTick.AbilityBilly] run function ability:billy/tick/scenario/core
-            execute if entity @s[tag=scenarioTick.AbilityTheWorld] run function ability:the_world/tick/scenario/core
-            execute if entity @s[tag=scenarioTick.AbilityYuji] run function ability:yuji/tick/scenario/core
-
-            execute if entity @s[tag=!scenarioTick.AbilityBilly,tag=!scenarioTick.AbilityTheWorld,tag=!scenarioTick.AbilityYuji] run tag @s remove scenarioTick.Ability
+            REPEAT (1,14) as i {
+                data modify storage minecraft:universal scenario.path set from storage minecraft:ability index.<%i%>.path
+                data modify storage minecraft:universal scenario.real_path set from storage minecraft:ability index.<%i%>.real_path
+                block { with storage minecraft:universal scenario
+                    $execute if entity @s[tag=scenarioTick.Ability$(real_path)] run block { with storage minecraft:universal scenario
+                        $function ability:$(path)/tick/scenario/core
+                        scoreboard players set .search universalAbility.ScenarioActive 1
+                    }
+                }
+            }
+            execute if score .search universalAbility.ScenarioActive matches 0 run tag @s remove scenarioTick.Ability
         }
     }
 }
@@ -1723,26 +1729,31 @@ dir president {
         }
 
         dir scenario {
-            # function core {
-            #     execute if score @s abilityYuji.NaturalTalentBuff matches 1.. run function ability:president/tick/scenario/natural_talent
+            function core {
+                execute if score @s abilityPresident.PassiveStorageExit matches 1.. run function ability:president/tick/scenario/storage_exit
 
-            #     execute unless entity @s[scores={abilityYuji.NaturalTalentBuff=1..}] run tag @s remove scenarioTick.AbilityYuji
-            # }
+                execute unless entity @s[scores={abilityPresident.PassiveStorageExit=1..}] run tag @s remove scenarioTick.AbilityPresident
+            }
 
-            # function natural_talent {
-            #     scoreboard players remove @s abilityYuji.NaturalTalentBuff 1
-            #     execute if score @s abilityYuji.NaturalTalentBuff matches 0 run {
-            #         function universal:attribute/revoke {type:"minecraft:movement_speed",path:"ability:yuji.natural_talent"}
-            #         function universal:attribute/revoke {type:"minecraft:jump_strength",path:"ability:yuji.natural_talent"}
-            #         scoreboard players reset @s abilityYuji.NaturalTalentBuff
-            #     }
-            # }
+            function storage_exit {
+                scoreboard players remove @s abilityPresident.PassiveStorageExit 1
+                execute if score @s abilityPresident.PassiveStorageExit matches 0 run {
+                    execute store result storage minecraft:ability president.storage.id int 1 run scoreboard players get @s abilityPresident.PocketID
+                    block { with storage minecraft:ability president.storage
+                        $execute as @n[type=minecraft:item_display,tag=abilityPresident.Wardrobe,scores={abilityPresident.PocketID=$(id)}] run function aj:president_decor/animations/exit_cabinet/play
+                        $execute at @n[type=minecraft:item_display,tag=abilityPresident.Wardrobe,scores={abilityPresident.PocketID=$(id)}] run tp @s ^ ^1 ^1.5 ~ ~
+                        motion set @s ^ ^ ^0.5
+                    }
+                    scoreboard players reset @s abilityPresident.PassiveStorageExit
+                }
+            }
         }
     }
 
     function install {
         # General #
         scoreboard objectives add abilityPresident.PocketID dummy
+        scoreboard objectives add abilityPresident.PassiveStorageExit dummy
         scoreboard objectives add abilityPresident.PassiveEndure dummy
         scoreboard objectives add abilityPresident.KidnapLeap dummy
         scoreboard objectives add abilityPresident.KidnapGravity dummy
@@ -1996,6 +2007,33 @@ dir president {
                 function universal:attribute/revoke {type:"minecraft:jump_strength",path:"ability:generic"}
                 function universal:ability/revoke/cancelable {player:"abilityPresident.User"}
                 tag @s remove universalAbility.Animating
+            }
+        }
+    }
+
+    dir passive {
+        dir storage {
+            function check {
+                execute store result storage minecraft:ability president.storage.id int 1 run scoreboard players get @s abilityPresident.PocketID
+                block { with storage minecraft:ability president.storage
+                    $execute on target if entity @s[scores={abilityPresident.PocketID=$(id)}] at @s run block { with storage minecraft:ability president.storage
+                        $execute as @n[type=minecraft:item_display,tag=abilityPresident.Wardrobe,scores={abilityPresident.PocketID=$(id)}] run function aj:president_decor/animations/enter_cabinet/play
+                    }
+                }
+            }
+
+            function enter {
+                execute store result storage minecraft:ability president.storage.id int 1 run scoreboard players get @s abilityPresident.PocketID
+                block { with storage minecraft:ability president.storage
+                    $execute at @n[type=minecraft:marker,tag=abilityPresident.StorageEntry,tag=abilityPresident.DefaultRoom,scores={abilityPresident.PocketID=$(id)}] run tp @s ~ ~ ~ ~ ~
+                }
+            }
+
+            function watch {
+                execute as @p[distance=..1] unless score @s abilityPresident.PassiveStorageExit matches 1.. run {
+                    shader enable @s minecraft:president_wardrobe
+                    function universal:scenario_setup {scenario:"Ability",sub_scenario:"President",objective:"abilityPresident.PassiveStorageExit",duration:18}
+                }
             }
         }
     }

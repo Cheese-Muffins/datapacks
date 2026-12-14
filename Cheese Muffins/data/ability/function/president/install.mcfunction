@@ -1,6 +1,7 @@
 # Generated with MC-Build
 
 scoreboard objectives add abilityPresident.PocketID dummy
+scoreboard objectives add abilityPresident.PassiveStorageExit dummy
 scoreboard objectives add abilityPresident.PassiveEndure dummy
 scoreboard objectives add abilityPresident.KidnapLeap dummy
 scoreboard objectives add abilityPresident.KidnapGravity dummy
