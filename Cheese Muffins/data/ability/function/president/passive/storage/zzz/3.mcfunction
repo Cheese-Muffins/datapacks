@@ -1,4 +1,4 @@
 # Generated with MC-Build
 
-shader enable @s minecraft:president_wardrobe
-function universal:scenario_setup {scenario:"Ability",sub_scenario:"President",objective:"abilityPresident.PassiveStorageExit",duration:18}
+execute store result storage minecraft:ability president.storage.id int 1 run scoreboard players get @s abilityPresident.PocketID
+function ability:president/passive/storage/zzz/4 with storage minecraft:ability president.storage
