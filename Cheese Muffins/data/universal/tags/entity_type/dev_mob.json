@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:item_display",
+    "minecraft:block_display",
+    "minecraft:marker",
+    "minecraft:interaction",
+    "minecraft:item",
+    "minecraft:painting"
+  ]
+}

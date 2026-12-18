@@ -3,3 +3,5 @@ data modify storage animated_java:temp args merge from storage animated_java:tem
 function aj:president_decor/zzz/at_all_locators/execute_at_transform with storage animated_java:temp args
 data modify storage animated_java:temp args merge from storage animated_java:temp entry.data.locators.constant
 function aj:president_decor/zzz/at_all_locators/execute_at_transform with storage animated_java:temp args
+data modify storage animated_java:temp args merge from storage animated_java:temp entry.data.locators.sfx
+function aj:president_decor/zzz/at_all_locators/execute_at_transform with storage animated_java:temp args

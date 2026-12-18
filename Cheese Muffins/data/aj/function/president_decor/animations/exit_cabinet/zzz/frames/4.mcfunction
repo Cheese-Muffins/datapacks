@@ -4,7 +4,6 @@ $data merge entity $(upper_right) {transformation: [-0.8199f,0f,-1.0892f,-0.875f
 $data merge entity $(lower_left) {transformation: [1f,0f,0f,0.875f,0f,0.986f,-0.1665f,0.7216f,0f,0.1665f,0.986f,0.5924f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
 $data merge entity $(upper_left) {transformation: [-0.8199f,0f,1.0892f,0.875f,0.1813f,1.3443f,0.1365f,0.6748f,-1.074f,0.227f,-0.8084f,0.5845f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
 $data merge entity $(lower_right) {transformation: [1f,0f,0f,-0.875f,0f,0.986f,-0.1665f,0.7216f,0f,0.1665f,0.986f,0.5924f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
-$data merge entity $(glow) {transformation: [1.8708f,0f,0f,0f,0f,1.8447f,-0.3114f,0.0999f,0f,0.3114f,1.8447f,-0.7708f,0f,0f,0f,1f],start_interpolation: 0,interpolation_duration: 1}
 data modify storage animated_java:temp entry.data merge value {"interactions":{"dresser":{"px":0,"py":-0.0056,"pz":0.0037,"ry":0,"rx":9.5826}}}
 # Data Manager: Prepare for Read / Write
 execute store result storage animated_java:temp args.id int 1 run scoreboard players get @s aj.id

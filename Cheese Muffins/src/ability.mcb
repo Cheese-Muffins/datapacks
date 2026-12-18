@@ -1753,6 +1753,10 @@ dir president {
     function install {
         # General #
         scoreboard objectives add abilityPresident.PocketID dummy
+        scoreboard objectives add abilityPresident.StoreDimension dummy
+        scoreboard objectives add abilityPresident.StoreX dummy
+        scoreboard objectives add abilityPresident.StoreY dummy
+        scoreboard objectives add abilityPresident.StoreZ dummy
         scoreboard objectives add abilityPresident.PassiveStorageExit dummy
         scoreboard objectives add abilityPresident.PassiveEndure dummy
         scoreboard objectives add abilityPresident.KidnapLeap dummy
@@ -1760,6 +1764,8 @@ dir president {
         scoreboard objectives add abilityPresident.KidnapMotionX dummy
         scoreboard objectives add abilityPresident.KidnapMotionY dummy
         scoreboard objectives add abilityPresident.KidnapMotionZ dummy
+        scoreboard objectives add abilityPresident.KidnapID dummy
+        scoreboard objectives add abilityPresident.KidnapCount dummy
 
         
 
@@ -1989,6 +1995,73 @@ dir president {
                     }
                 }
             }
+
+            dir self_kidnap {
+                function root {
+                    execute if score @s universalAbility.MoveCooldown1 matches 1.. run function universal:error_messages/setup {id:1}
+                    execute if entity @s[tag=universalAbility.Animating] run function universal:error_messages/setup {id:2}
+                    execute unless predicate universal:flags/grounded run function universal:error_messages/setup {id:3}
+                    function universal:error_messages/constant
+
+                    scoreboard players set @s universalAbility.HotbarSlot 1
+                    execute unless score @s universalError.FailReturn matches 1 run {
+                        execute unless entity @s[nbt={Dimension:"server:void"}] run {
+                            # 1.00s transport time: requires no one in the pocket dimension
+                            execute unless score @s abilityPresident.KidnapCount matches 1.. run function ability:president/moves/1/self_kidnap/pass
+                            # 2.50s transport time: requires at least one entity in the pocket dimension
+                            execute if score @s abilityPresident.KidnapCount matches 1.. run function ability:president/moves/1/self_kidnap/pass
+                        }
+                        execute if entity @s[nbt={Dimension:"server:void"}] run function ability:president/moves/1/exit
+                    }
+                    execute if score @s universalError.FailReturn matches 1 run function universal:error_messages/fail {move:1,name:"Self-Kidnap"}
+                }
+
+                function pass {
+                    # setup
+                    function ability:president/moves/setup {arguments:{rig:"president",animation:"self_kidnap"}}
+
+                    # restraints
+                    function universal:ability/restraint/cooldown {arguments:{ability_name:"President",split_name:"SelfKidnap",split_path:2,move:1}}
+                    function universal:ability/restraint/cancelable {move:1}
+                    tag @s add universalAbility.Animating
+
+                    # specific
+                    function universal:attribute/grant {type:"minecraft:movement_speed",path:"ability:generic",strength:-1,operation:"add_multiplied_base"}
+                    function universal:attribute/grant {type:"minecraft:jump_strength",path:"ability:generic",strength:-1,operation:"add_multiplied_base"}
+                }
+            }
+
+            function enter {
+                execute store result storage minecraft:ability president.pocket.id int 1 run scoreboard players get @s abilityPresident.PocketID
+                execute if entity @s[nbt={Dimension:"minecraft:overworld"}] run scoreboard players set @s abilityPresident.StoreDimension 1
+                execute if entity @s[nbt={Dimension:"minecraft:the_nether"}] run scoreboard players set @s abilityPresident.StoreDimension 2
+                execute if entity @s[nbt={Dimension:"minecraft:the_end"}] run scoreboard players set @s abilityPresident.StoreDimension 3
+                execute store result score @s abilityPresident.StoreX run data get entity @s Pos[0] 10
+                execute store result score @s abilityPresident.StoreY run data get entity @s Pos[1] 10
+                execute store result score @s abilityPresident.StoreZ run data get entity @s Pos[2] 10
+                execute in server:void run block { with storage minecraft:ability president.pocket
+                    $scoreboard players set @s abilityPresident.KidnapID $(id)
+                    $execute at @n[type=minecraft:marker,tag=abilityPresident.PocketEntry,scores={abilityPresident.PocketID=$(id)}] run tp @s ~ ~ ~ ~ ~
+                    playsound minecraft:entity.enderman.teleport player @a ~ ~ ~ 0.5
+                    execute unless operator @s run gamemode adventure @s
+                }
+            }
+
+            function exit {
+                execute store result storage minecraft:ability president.pocket.pos_x double 0.1 run scoreboard players get @s abilityPresident.StoreX
+                execute store result storage minecraft:ability president.pocket.pos_y double 0.1 run scoreboard players get @s abilityPresident.StoreY
+                execute store result storage minecraft:ability president.pocket.pos_z double 0.1 run scoreboard players get @s abilityPresident.StoreZ
+                execute if score @s abilityPresident.StoreDimension matches 1 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:overworld"}}}
+                execute if score @s abilityPresident.StoreDimension matches 2 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:the_nether"}}}
+                execute if score @s abilityPresident.StoreDimension matches 3 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:the_end"}}}
+                block { with storage minecraft:ability president.pocket
+                    playsound minecraft:entity.enderman.teleport player @a ~ ~ ~ 0.5
+                    $execute in $(dimension) run tp @s $(pos_x) $(pos_y) $(pos_z)
+                    scoreboard players reset @s abilityPresident.KidnapID
+                    execute unless operator @s run gamemode survival @s
+                    # execute unless entity @s[tag=customSettings.NoCooldowns] run scoreboard players operation @s customPresident.SplitMove1Self_Kidnap = .President_State2Cooldown customUniversal.Move1Cooldown
+                }
+            }
         }
 
         dir reset {
@@ -2031,13 +2104,13 @@ dir president {
 
             function watch {
                 execute as @p[distance=..1] unless score @s abilityPresident.PassiveStorageExit matches 1.. run {
-                    # shader enable @s minecraft:president_wardrobe
-                    # function universal:scenario_setup {scenario:"Ability",sub_scenario:"President",objective:"abilityPresident.PassiveStorageExit",duration:18}
-
                     execute store result storage minecraft:ability president.storage.id int 1 run scoreboard players get @s abilityPresident.PocketID
                     block { with storage minecraft:ability president.storage
                         $execute as @n[type=minecraft:item_display,tag=abilityPresident.Wardrobe,scores={abilityPresident.PocketID=$(id)}] run function aj:president_decor/animations/exit_cabinet/play
-                        $execute at @n[type=minecraft:item_display,tag=abilityPresident.Wardrobe,scores={abilityPresident.PocketID=$(id)}] run tp @s ^ ^1 ^1.5 ~ ~
+                        $execute at @n[type=minecraft:item_display,tag=abilityPresident.Wardrobe,scores={abilityPresident.PocketID=$(id)}] run {
+                            tp @s ^ ^1 ^1.5 ~ ~
+                            # playsound minecraft:entity.enderman.teleport player @s ~ ~ ~ 10000
+                        }
                         motion set @s ^ ^ ^0.75
                     }
                 }
@@ -2103,6 +2176,60 @@ dir president {
             function universal:ability/play/sfx {arguments:{sfx:"minecraft:ability.president.toggle_off",selector:"@s"}}
 
             scoreboard players set @s universalAbility.ToggleDelay 10
+        }
+
+        dir create_pocket {
+            function main {
+                $scoreboard players set .offsetZ abilityPresident.PocketID $(id)
+                execute store result storage minecraft:ability president.create_pocket.id int 1 run scoreboard players get .offsetZ abilityPresident.PocketID
+
+                scoreboard players remove .offsetZ abilityPresident.PocketID 1
+                function universal:math/multiply {value:64,score:".offsetZ",objective:"abilityPresident.PocketID"}
+                scoreboard players remove .offsetZ abilityPresident.PocketID 24
+                execute store result storage minecraft:ability president.create_pocket.startZ int 1 run scoreboard players get .offsetZ abilityPresident.PocketID
+
+                block { with storage minecraft:ability president.create_pocket
+                    $execute in server:void positioned -24 0 $(startZ) run block { with storage minecraft:ability president.create_pocket
+                        forceload add ~ ~ ~2 ~2
+                        fill ~ ~ ~ ~48 ~48 ~48 air
+                        $execute as @e[x=-24,dx=48,y=0,dy=200,z=$(startZ),dz=48,type=#universal:dev_mob] run kill @s
+                        place template minecraft:default_president ~ ~ ~
+
+                        fill ~7 ~12 ~8 ~7 ~12 ~20 minecraft:spruce_button[facing=east]
+                        fill ~8 ~12 ~7 ~21 ~12 ~7 minecraft:spruce_button[facing=south]
+                        fill ~22 ~12 ~11 ~22 ~12 ~21 minecraft:spruce_button[facing=west]
+                        setblock ~22 ~12 ~8 minecraft:spruce_button[facing=west]
+                        fill ~21 ~12 ~22 ~9 ~12 ~22 minecraft:spruce_button[facing=north]
+
+                        # # generate decor rigs #
+                        execute rotated 90 0 positioned ~14.00 ~11.001 ~14.50 run function aj:president_decor/summon {args:{variant:"rug_table"}}
+                        execute rotated 225 0 positioned ~7.75 ~11.00 ~21.25 run function aj:president_decor/summon {args:{variant:"wardrobe"}}
+                        execute rotated 90 0 positioned ~23.00 ~2.00 ~14.00 run function aj:president_decor/summon {args:{animation:'storage_emit',start_animation:true}}
+                        summon marker ~11.00 ~2.00 ~14.00 {Rotation:[-90F,0F],Tags:["abilityPresident.StorageEntry","abilityPresident.DefaultRoom","abilityPresident.PocketSetID"]}
+                        summon marker ~22.00 ~11.00 ~9.50 {Rotation:[90F,0F],Tags:["abilityPresident.PocketEntry","abilityPresident.DefaultRoom","abilityPresident.PocketSetID"]}
+                        $execute as @e[x=-24,dx=48,dy=200,z=$(startZ),dz=48,tag=abilityPresident.PocketSetID] run scoreboard players set @s abilityPresident.PocketID $(id)
+                        execute rotated -90 0 positioned ~11.75 ~11.00 ~14.50 run function aj:president_decor/summon {args:{variant:"chair"}}
+                        execute rotated 90 0 positioned ~20.875 ~11.00 ~14.50 run function aj:president_decor/summon {args:{variant:"sofa"}}
+                        execute rotated 180 0 positioned ~21.25 ~11.00 ~21.25 run function aj:president_decor/summon {args:{variant:"couch"}}
+                        execute rotated 90 0 positioned ~22.99 ~11.00 ~9.50 run function aj:president_decor/summon {args:{variant:"door"}}
+
+                        # paintings #
+                        summon painting ~7.00 ~14.00 ~15.00 {facing:3b,variant:"minecraft:stage"}
+                        summon painting ~15.00 ~14.00 ~22.00 {facing:2b,variant:"minecraft:humble"}
+                        summon painting ~22.00 ~14.00 ~14.00 {facing:1b,variant:"minecraft:baroque"}
+                        summon painting ~14.00 ~14.00 ~7.00 {facing:0b,variant:"minecraft:wither"}
+                        summon painting ~8.00 ~4.00 ~14.00 {facing:3b,variant:"minecraft:pond"}
+                        summon painting ~11.00 ~4.00 ~17.00 {facing:2b,variant:"minecraft:tides"}
+                        summon painting ~17.00 ~4.00 ~17.00 {facing:2b,variant:"minecraft:prairie_ride"}
+                        summon painting ~23.00 ~4.00 ~17.00 {facing:2b,variant:"minecraft:cavebird"}
+                        summon painting ~26.00 ~4.00 ~14.00 {facing:1b,variant:"minecraft:backyard"}
+                        summon painting ~23.00 ~4.00 ~11.00 {facing:0b,variant:"minecraft:endboss"}
+                        summon painting ~11.00 ~4.00 ~11.00 {facing:0b,variant:"minecraft:cotan"}
+                    }
+                }
+
+                # # scoreboard players operation @s abilityPresident.PocketID = .global universalAbility.ID
+            }
         }
     }
 }

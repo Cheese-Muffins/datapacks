@@ -5,4 +5,6 @@ execute store result storage animated_java:temp args.id int 1 run scoreboard pla
 function animated_java:global/data_manager/read with storage animated_java:temp args
 function aj:president_decor/variants/wardrobe_exit/zzz/0 with storage animated_java:temp entry.data.uuids_by_name
 function aj:president_decor/as_interaction {name:'dresser',command:"kill @s[type=minecraft:interaction]"}
+tag @s add abilityPresident.WardrobeExit
+tag @s add abilityPresident.PocketSetID
 return 1

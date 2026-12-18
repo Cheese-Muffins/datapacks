@@ -300,7 +300,7 @@ data\ability\function\president\tick\scenario\core.mcfunction:9b3955f0c029eda23d
 data\ability\function\president\tick\scenario\zzz\1.mcfunction:6c58baadcf1da9d965310c603c2b7dc04e4ad633
 data\ability\function\president\tick\scenario\zzz\0.mcfunction:4b750d53c7b8549390d67298fd384f70df9bbb2c
 data\ability\function\president\tick\scenario\storage_exit.mcfunction:c441da715c70a399079391b49d2e091e0ca1289d
-data\ability\function\president\install.mcfunction:fe05387944a42d4652f863ed560ab7f3166347af
+data\ability\function\president\install.mcfunction:863c2cf8c87acbaea1b04f6ebe980b219d64c01c
 data\ability\function\president\active.mcfunction:266e60f0f3db8f4ee163a227264e02299576355a
 data\ability\function\president\moves\zzz\1.mcfunction:9e77e6c43c55788f6f7b73079028be83cdc89893
 data\ability\function\president\moves\zzz\0.mcfunction:4ae204e310bf588f1fbf31a537603dd9703af806
@@ -327,6 +327,14 @@ data\ability\function\president\moves\1\kidnap\leap\zzz\8.mcfunction:de3972a2869
 data\ability\function\president\moves\1\kidnap\leap\zzz\7.mcfunction:fa9ae51eec6332c70712894826c76e4a2d8c665f
 data\ability\function\president\moves\1\kidnap\leap\finish.mcfunction:24b8f4435d100f170d67cd57dbb183059b49e9f5
 data\ability\function\president\moves\1\kidnap\leap\end.mcfunction:634219951525828dfb366e56f9f01f373d537397
+data\ability\function\president\moves\1\self_kidnap\zzz\1.mcfunction:0670b54fbd47467c08a8cc6e21101c32e6cb48a2
+data\ability\function\president\moves\1\self_kidnap\zzz\0.mcfunction:81aec497a0d13e180ca0e70138e42b9a62957d98
+data\ability\function\president\moves\1\self_kidnap\root.mcfunction:17d704141b724ad6f22b91e7d7bb7bcf1ba43cc0
+data\ability\function\president\moves\1\self_kidnap\pass.mcfunction:21af2db07f0046ce5bb50abd3756c4a5318d453b
+data\ability\function\president\moves\1\zzz\0.mcfunction:87db36431b9b9262ee62beddfa15bcb10b326dff
+data\ability\function\president\moves\1\enter.mcfunction:074d2b73eae5a18d00d4d3416fe2ad2dd8851888
+data\ability\function\president\moves\1\zzz\1.mcfunction:4a6444aacfece53b5941d76dced40ace7c770332
+data\ability\function\president\moves\1\exit.mcfunction:d2b782c93d3deac35bf35179c7775dff5c956f04
 data\ability\function\president\moves\reset\all.mcfunction:0ff38fe6f2e8735a12f017ded888fe06ce61c45a
 data\ability\function\president\moves\reset\rig.mcfunction:04b159d7935f4a9ef238232305b5872deb918ca3
 data\ability\function\president\moves\reset\player.mcfunction:8d454ad0321057482696ff954c1c7219a2f36b33
@@ -335,7 +343,8 @@ data\ability\function\president\passive\storage\zzz\0.mcfunction:8ef8426ad950fc2
 data\ability\function\president\passive\storage\check.mcfunction:bcb1e17a3ffbde796a8608de8ed176ffb186b11c
 data\ability\function\president\passive\storage\zzz\2.mcfunction:0278d3297ba71f302f519b11f216cb8e1748963f
 data\ability\function\president\passive\storage\enter.mcfunction:d6089bce72e0a6b409d51ee7e883c5fc08148930
-data\ability\function\president\passive\storage\zzz\4.mcfunction:ed684c89eeeed85f1770af1b7279e85f71bd5f69
+data\ability\function\president\passive\storage\zzz\5.mcfunction:7fa8c6886c336d0c322394ed95db8f1bbc2bb1de
+data\ability\function\president\passive\storage\zzz\4.mcfunction:4d373af40030849180b4590479cdcb41ded2b78f
 data\ability\function\president\passive\storage\zzz\3.mcfunction:a8eb21413d32be8399c6b7e97ffe434eacd84769
 data\ability\function\president\passive\storage\watch.mcfunction:7dda61b30d9b38db33a3dbcbbca9a55e1045c75e
 data\ability\function\president\hotbar\zzz\0.mcfunction:898e9a18cdceb42aecae04361a38891c7adf0850
@@ -353,6 +362,9 @@ data\ability\function\president\hotbar\endure.mcfunction:ded92fb2e3509723c2bb078
 data\ability\function\president\hotbar\progress.mcfunction:42d1ce4a1d423afdc53d1bc075759f3297ebf09e
 data\ability\function\president\toggle\on.mcfunction:cb43ca81313389535cd893e53a5de9a56b9e1a4a
 data\ability\function\president\toggle\off.mcfunction:ca73bfc2c87b2367cdb51d219d5f947486e54b39
+data\ability\function\president\toggle\create_pocket\zzz\1.mcfunction:22777930ce484bd07c0e8e7b92267f10bab0c6f2
+data\ability\function\president\toggle\create_pocket\zzz\0.mcfunction:96507a933abf7dec8f84dee9af922f34b0572584
+data\ability\function\president\toggle\create_pocket\main.mcfunction:6849b0dee0660a62b2ed4d28602552b48d37553c
 data\ability\function\shrinkray\tick\zzz\0.mcfunction:d28d12d70ce39aaae416f419d3557a15b108882c
 data\ability\function\shrinkray\tick\zzz\1.mcfunction:e27ef53e3c75bf183060a5f8b427fd67d820449c
 data\ability\function\shrinkray\tick\main.mcfunction:cfe194a315d049f96ffbbf35e92954bce3b5e234
@@ -1327,7 +1339,7 @@ data\universal\function\ability\revoke\zzz\0.mcfunction:cfb2beda5f9e433585dcd6f8
 data\universal\function\ability\revoke\cancelable.mcfunction:9590f3a5532a88da079e44a199fa42fe8ee90b25
 data\universal\function\ability\zzz\1.mcfunction:0e3aa817d885f143fb2699dde9ef918e65cd06fe
 data\universal\function\ability\zzz\4.mcfunction:dcf56b3c6d1df02352bd95c784b169d161eb080b
-data\universal\function\ability\zzz\3.mcfunction:f8ec4e20fd813d131013aa8c45b2afb64448de58
+data\universal\function\ability\zzz\3.mcfunction:9558c4287f8779aabe7677b1efd02427c949d77a
 data\universal\function\ability\zzz\2.mcfunction:9d8def865bdd546da08f2371cda68f6c14d90f63
 data\universal\function\ability\zzz\5.mcfunction:dcd4adf0e2cd3de4de9c5a80d11aac808f2a6887
 data\universal\function\ability\zzz\6.mcfunction:661f37d2c11a358cf27a0fe1d2718e8d222b584c

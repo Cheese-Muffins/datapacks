@@ -12,7 +12,7 @@ function animated_java:global/data_manager/read with storage animated_java:temp 
 data modify storage animated_java:temp entry.data.uuids append from storage animated_java:gu out
 data modify storage animated_java:temp entry.data.root_uuid set from storage animated_java:gu out
 data modify storage animated_java:temp entry.data.blueprint_id set value "aj:president_viewmodel"
-data modify storage animated_java:temp entry.data.rig_hash set value "9f0cf86eda0ade3f8fe8bf9da55b3992cb701497a36b0f0776606036ce0da614"
+data modify storage animated_java:temp entry.data.rig_hash set value "507b87fcc4bdd003750a3e706bc2f820665736372b7a1ae9ef28c065ddcd7118"
 tp @s ~ ~ ~ ~ ~
 execute on passengers if entity @s[tag=aj.president_viewmodel.node.chestplate_arm_l] run function aj:president_viewmodel/zzz/summon/as_node/chestplate_arm_l
 data modify storage animated_java:temp entry.data.uuids append from storage animated_java:gu out
