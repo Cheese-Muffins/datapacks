@@ -2,8 +2,16 @@
 data modify storage aj:president rig_hash set value '5be93c01cf45876e17b92c29c0bdf78ae6282fb24803090ea03a76a86873d625'
 scoreboard objectives add aj.president.animation_id dummy
 scoreboard objectives add aj.president.kidnap.frame dummy
+scoreboard objectives add aj.president.shrink_kidnap.frame dummy
+scoreboard objectives add aj.president.grow_kidnap.frame dummy
 scoreboard objectives add aj.president.self_kidnap.frame dummy
+scoreboard objectives add aj.president.shrink_self_kidnap.frame dummy
+scoreboard objectives add aj.president.grow_self_kidnap.frame dummy
 scoreboard objectives add aj.president.shake_key.frame dummy
+scoreboard objectives add aj.president.shrink_shake_key.frame dummy
+scoreboard objectives add aj.president.grow_shake_key.frame dummy
 scoreboard objectives add aj.president.refreshments.frame dummy
+scoreboard objectives add aj.president.shrink_refreshments.frame dummy
+scoreboard objectives add aj.president.grow_refreshments.frame dummy
 scoreboard objectives add aj.president.turtle_idle.frame dummy
 scoreboard objectives add aj.president.turtle_walk.frame dummy

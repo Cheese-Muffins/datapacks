@@ -3,7 +3,7 @@
 forceload add ~ ~ ~2 ~2
 fill ~ ~ ~ ~48 ~48 ~48 air
 $execute as @e[x=-24,dx=48,y=0,dy=200,z=$(startZ),dz=48,type=#universal:dev_mob] run kill @s
-place template minecraft:default_president ~ ~ ~
+place template server:president/default_president ~ ~ ~
 fill ~7 ~12 ~8 ~7 ~12 ~20 minecraft:spruce_button[facing=east]
 fill ~8 ~12 ~7 ~21 ~12 ~7 minecraft:spruce_button[facing=south]
 fill ~22 ~12 ~11 ~22 ~12 ~21 minecraft:spruce_button[facing=west]

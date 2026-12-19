@@ -300,7 +300,7 @@ data\ability\function\president\tick\scenario\core.mcfunction:9b3955f0c029eda23d
 data\ability\function\president\tick\scenario\zzz\1.mcfunction:6c58baadcf1da9d965310c603c2b7dc04e4ad633
 data\ability\function\president\tick\scenario\zzz\0.mcfunction:4b750d53c7b8549390d67298fd384f70df9bbb2c
 data\ability\function\president\tick\scenario\storage_exit.mcfunction:c441da715c70a399079391b49d2e091e0ca1289d
-data\ability\function\president\install.mcfunction:863c2cf8c87acbaea1b04f6ebe980b219d64c01c
+data\ability\function\president\install.mcfunction:8c2898e28526a5f15e4a9d937030197c891148f3
 data\ability\function\president\active.mcfunction:266e60f0f3db8f4ee163a227264e02299576355a
 data\ability\function\president\moves\zzz\1.mcfunction:9e77e6c43c55788f6f7b73079028be83cdc89893
 data\ability\function\president\moves\zzz\0.mcfunction:4ae204e310bf588f1fbf31a537603dd9703af806
@@ -332,9 +332,14 @@ data\ability\function\president\moves\1\self_kidnap\zzz\0.mcfunction:81aec497a0d
 data\ability\function\president\moves\1\self_kidnap\root.mcfunction:17d704141b724ad6f22b91e7d7bb7bcf1ba43cc0
 data\ability\function\president\moves\1\self_kidnap\pass.mcfunction:21af2db07f0046ce5bb50abd3756c4a5318d453b
 data\ability\function\president\moves\1\zzz\0.mcfunction:87db36431b9b9262ee62beddfa15bcb10b326dff
-data\ability\function\president\moves\1\enter.mcfunction:074d2b73eae5a18d00d4d3416fe2ad2dd8851888
-data\ability\function\president\moves\1\zzz\1.mcfunction:4a6444aacfece53b5941d76dced40ace7c770332
-data\ability\function\president\moves\1\exit.mcfunction:d2b782c93d3deac35bf35179c7775dff5c956f04
+data\ability\function\president\moves\1\enter.mcfunction:7aaf436cced167c4d2a9035df2dc8e9cd04a54cf
+data\ability\function\president\moves\1\zzz\1.mcfunction:1e6492946d74ae880f3dc3da7927d1eb0531f671
+data\ability\function\president\moves\1\exit.mcfunction:c325476031fcfb2603f6ae5081a595442f3958cb
+data\ability\function\president\moves\2\variation.mcfunction:a53a2c4db76bca6253bf41d4f044ae948a9b48d5
+data\ability\function\president\moves\2\shake_key\root.mcfunction:25e203fff0968842cecabee1b6bb612c52d32aad
+data\ability\function\president\moves\2\shake_key\pass.mcfunction:3bfed7669b7ec0e7d4f26abad680e5580599b2a7
+data\ability\function\president\moves\2\refreshments\root.mcfunction:d752e8e3e24ecfb22661da499406f2ba82350226
+data\ability\function\president\moves\2\refreshments\pass.mcfunction:95a2d31ac3e07ea1f25b0afb51d1d57d0128d8f9
 data\ability\function\president\moves\reset\all.mcfunction:0ff38fe6f2e8735a12f017ded888fe06ce61c45a
 data\ability\function\president\moves\reset\rig.mcfunction:04b159d7935f4a9ef238232305b5872deb918ca3
 data\ability\function\president\moves\reset\player.mcfunction:8d454ad0321057482696ff954c1c7219a2f36b33
@@ -362,7 +367,7 @@ data\ability\function\president\hotbar\endure.mcfunction:ded92fb2e3509723c2bb078
 data\ability\function\president\hotbar\progress.mcfunction:42d1ce4a1d423afdc53d1bc075759f3297ebf09e
 data\ability\function\president\toggle\on.mcfunction:cb43ca81313389535cd893e53a5de9a56b9e1a4a
 data\ability\function\president\toggle\off.mcfunction:ca73bfc2c87b2367cdb51d219d5f947486e54b39
-data\ability\function\president\toggle\create_pocket\zzz\1.mcfunction:22777930ce484bd07c0e8e7b92267f10bab0c6f2
+data\ability\function\president\toggle\create_pocket\zzz\1.mcfunction:15b04c2fd34ac38d65be32afbac2162f44f6b8a2
 data\ability\function\president\toggle\create_pocket\zzz\0.mcfunction:96507a933abf7dec8f84dee9af922f34b0572584
 data\ability\function\president\toggle\create_pocket\main.mcfunction:6849b0dee0660a62b2ed4d28602552b48d37553c
 data\ability\function\shrinkray\tick\zzz\0.mcfunction:d28d12d70ce39aaae416f419d3557a15b108882c
@@ -494,7 +499,7 @@ data\ability\function\generate\zzz\68.mcfunction:dbcdbdb62d66877488358004730c49a
 data\ability\function\generate\zzz\26.mcfunction:c2136c7bb469f0100f0bb5720f0ab9c0fb5461f3
 data\ability\function\generate\zzz\25.mcfunction:67a2cabcbf2356b03b3cedb63fa0343cdb1de07d
 data\ability\function\generate\secret_interaction.mcfunction:df9a6a4ca1f8922c0407bcb321bdcef2fe6bc15e
-data\ability\function\generate\index.mcfunction:4a3a8d10b0017b187fe3806c3c6855df20c10e9d
+data\ability\function\generate\index.mcfunction:50703f557caaea1fe00605ac8ae6209ee6f7fe12
 data\cassette\function\on_load.mcfunction:9fd3a0a7c0a69e49927b66fc34cccb40106ee299
 data\cassette\function\tick\zzz\0.mcfunction:feb637352bc165202957eb0f186b167a0227fc93
 data\cassette\function\tick\main.mcfunction:9be9a054340144adbffa057907495d9e4e790ebb

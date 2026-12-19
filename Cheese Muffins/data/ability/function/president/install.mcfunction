@@ -1,10 +1,12 @@
 # Generated with MC-Build
 
 scoreboard objectives add abilityPresident.PocketID dummy
-scoreboard objectives add abilityPresident.StoreDimension dummy
-scoreboard objectives add abilityPresident.StoreX dummy
-scoreboard objectives add abilityPresident.StoreY dummy
-scoreboard objectives add abilityPresident.StoreZ dummy
+scoreboard objectives add abilityPresident.PocketPositionX dummy
+scoreboard objectives add abilityPresident.PocketPositionY dummy
+scoreboard objectives add abilityPresident.PocketPositionZ dummy
+scoreboard objectives add abilityPresident.PocketRotationX dummy
+scoreboard objectives add abilityPresident.PocketRotationY dummy
+scoreboard objectives add abilityPresident.PocketDimension dummy
 scoreboard objectives add abilityPresident.PassiveStorageExit dummy
 scoreboard objectives add abilityPresident.PassiveEndure dummy
 scoreboard objectives add abilityPresident.KidnapLeap dummy

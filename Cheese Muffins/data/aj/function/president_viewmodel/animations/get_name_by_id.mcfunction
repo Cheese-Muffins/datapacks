@@ -2,4 +2,6 @@
 data remove storage animated_java:runtime animation
 execute if score @s aj.president_viewmodel.animation_id matches 1 run return run data modify storage animated_java:runtime animation set value {"id":1,"rig":"president_viewmodel","name":"kidnap","combined":"president_viewmodel_kidnap"}
 execute if score @s aj.president_viewmodel.animation_id matches 2 run return run data modify storage animated_java:runtime animation set value {"id":2,"rig":"president_viewmodel","name":"self_kidnap","combined":"president_viewmodel_self_kidnap"}
+execute if score @s aj.president_viewmodel.animation_id matches 3 run return run data modify storage animated_java:runtime animation set value {"id":3,"rig":"president_viewmodel","name":"shake_key","combined":"president_viewmodel_shake_key"}
+execute if score @s aj.president_viewmodel.animation_id matches 4 run return run data modify storage animated_java:runtime animation set value {"id":4,"rig":"president_viewmodel","name":"refreshments","combined":"president_viewmodel_refreshments"}
 return 0

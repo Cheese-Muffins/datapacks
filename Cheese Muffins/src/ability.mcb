@@ -1753,10 +1753,12 @@ dir president {
     function install {
         # General #
         scoreboard objectives add abilityPresident.PocketID dummy
-        scoreboard objectives add abilityPresident.StoreDimension dummy
-        scoreboard objectives add abilityPresident.StoreX dummy
-        scoreboard objectives add abilityPresident.StoreY dummy
-        scoreboard objectives add abilityPresident.StoreZ dummy
+        scoreboard objectives add abilityPresident.PocketPositionX dummy
+        scoreboard objectives add abilityPresident.PocketPositionY dummy
+        scoreboard objectives add abilityPresident.PocketPositionZ dummy
+        scoreboard objectives add abilityPresident.PocketRotationX dummy
+        scoreboard objectives add abilityPresident.PocketRotationY dummy
+        scoreboard objectives add abilityPresident.PocketDimension dummy
         scoreboard objectives add abilityPresident.PassiveStorageExit dummy
         scoreboard objectives add abilityPresident.PassiveEndure dummy
         scoreboard objectives add abilityPresident.KidnapLeap dummy
@@ -2006,9 +2008,9 @@ dir president {
                     scoreboard players set @s universalAbility.HotbarSlot 1
                     execute unless score @s universalError.FailReturn matches 1 run {
                         execute unless entity @s[nbt={Dimension:"server:void"}] run {
-                            # 1.00s transport time: requires no one in the pocket dimension
+                            # 2.50s transport time: requires no one in the pocket dimension
                             execute unless score @s abilityPresident.KidnapCount matches 1.. run function ability:president/moves/1/self_kidnap/pass
-                            # 2.50s transport time: requires at least one entity in the pocket dimension
+                            # 1.00s transport time: requires at least one entity in the pocket dimension
                             execute if score @s abilityPresident.KidnapCount matches 1.. run function ability:president/moves/1/self_kidnap/pass
                         }
                         execute if entity @s[nbt={Dimension:"server:void"}] run function ability:president/moves/1/exit
@@ -2033,12 +2035,14 @@ dir president {
 
             function enter {
                 execute store result storage minecraft:ability president.pocket.id int 1 run scoreboard players get @s abilityPresident.PocketID
-                execute if entity @s[nbt={Dimension:"minecraft:overworld"}] run scoreboard players set @s abilityPresident.StoreDimension 1
-                execute if entity @s[nbt={Dimension:"minecraft:the_nether"}] run scoreboard players set @s abilityPresident.StoreDimension 2
-                execute if entity @s[nbt={Dimension:"minecraft:the_end"}] run scoreboard players set @s abilityPresident.StoreDimension 3
-                execute store result score @s abilityPresident.StoreX run data get entity @s Pos[0] 10
-                execute store result score @s abilityPresident.StoreY run data get entity @s Pos[1] 10
-                execute store result score @s abilityPresident.StoreZ run data get entity @s Pos[2] 10
+                execute if entity @s[nbt={Dimension:"minecraft:overworld"}] run scoreboard players set @s abilityPresident.PocketDimension 1
+                execute if entity @s[nbt={Dimension:"minecraft:the_nether"}] run scoreboard players set @s abilityPresident.PocketDimension 2
+                execute if entity @s[nbt={Dimension:"minecraft:the_end"}] run scoreboard players set @s abilityPresident.PocketDimension 3
+                execute store result score @s abilityPresident.PocketPositionX run data get entity @s Pos[0] 1000
+                execute store result score @s abilityPresident.PocketPositionY run data get entity @s Pos[1] 1000
+                execute store result score @s abilityPresident.PocketPositionZ run data get entity @s Pos[2] 1000
+                execute store result score @s abilityPresident.PocketRotationX run data get entity @s Rotation[0] 100
+                execute store result score @s abilityPresident.PocketRotationY run data get entity @s Rotation[1] 100
                 execute in server:void run block { with storage minecraft:ability president.pocket
                     $scoreboard players set @s abilityPresident.KidnapID $(id)
                     $execute at @n[type=minecraft:marker,tag=abilityPresident.PocketEntry,scores={abilityPresident.PocketID=$(id)}] run tp @s ~ ~ ~ ~ ~
@@ -2048,18 +2052,79 @@ dir president {
             }
 
             function exit {
-                execute store result storage minecraft:ability president.pocket.pos_x double 0.1 run scoreboard players get @s abilityPresident.StoreX
-                execute store result storage minecraft:ability president.pocket.pos_y double 0.1 run scoreboard players get @s abilityPresident.StoreY
-                execute store result storage minecraft:ability president.pocket.pos_z double 0.1 run scoreboard players get @s abilityPresident.StoreZ
-                execute if score @s abilityPresident.StoreDimension matches 1 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:overworld"}}}
-                execute if score @s abilityPresident.StoreDimension matches 2 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:the_nether"}}}
-                execute if score @s abilityPresident.StoreDimension matches 3 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:the_end"}}}
+                execute store result storage minecraft:ability president.pocket.pos_x double 0.001 run scoreboard players get @s abilityPresident.PocketPositionX
+                execute store result storage minecraft:ability president.pocket.pos_y double 0.001 run scoreboard players get @s abilityPresident.PocketPositionY
+                execute store result storage minecraft:ability president.pocket.pos_z double 0.001 run scoreboard players get @s abilityPresident.PocketPositionZ
+                execute store result storage minecraft:ability president.pocket.rot_x float 0.01 run scoreboard players get @s abilityPresident.PocketRotationX
+                execute store result storage minecraft:ability president.pocket.rot_z float 0.01 run scoreboard players get @s abilityPresident.PocketRotationY
+                execute if score @s abilityPresident.PocketDimension matches 1 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:overworld"}}}
+                execute if score @s abilityPresident.PocketDimension matches 2 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:the_nether"}}}
+                execute if score @s abilityPresident.PocketDimension matches 3 run data merge storage minecraft:ability {president:{pocket:{dimension:"minecraft:the_end"}}}
                 block { with storage minecraft:ability president.pocket
                     playsound minecraft:entity.enderman.teleport player @a ~ ~ ~ 0.5
-                    $execute in $(dimension) run tp @s $(pos_x) $(pos_y) $(pos_z)
+                    $execute in $(dimension) run tp @s $(pos_x) $(pos_y) $(pos_z) $(rot_x) $(rot_z)
                     scoreboard players reset @s abilityPresident.KidnapID
                     execute unless operator @s run gamemode survival @s
                     # execute unless entity @s[tag=customSettings.NoCooldowns] run scoreboard players operation @s customPresident.SplitMove1Self_Kidnap = .President_State2Cooldown customUniversal.Move1Cooldown
+                }
+            }
+        }
+
+        dir 2 {
+            function variation {
+                execute unless predicate universal:flags/sneaking run function ability:president/moves/2/shake_key/root
+                execute if predicate universal:flags/sneaking run function ability:president/moves/2/refreshments/root
+            }
+
+            dir shake_key {
+                function root {
+                    execute if score @s universalAbility.MoveCooldown2 matches 1.. run function universal:error_messages/setup {id:1}
+                    execute if entity @s[tag=universalAbility.Animating] run function universal:error_messages/setup {id:2}
+                    function universal:error_messages/constant
+
+                    scoreboard players set @s universalAbility.HotbarSlot 2
+                    execute unless score @s universalError.FailReturn matches 1 run function ability:president/moves/2/shake_key/pass
+                    execute if score @s universalError.FailReturn matches 1 run function universal:error_messages/fail {move:2,name:"Shake Key"}
+                }
+
+                function pass {
+                    # setup
+                    function ability:president/moves/setup {arguments:{rig:"president",animation:"shake_key"}}
+
+                    # restraints
+                    function universal:ability/restraint/cooldown {arguments:{ability_name:"President",split_name:"ShakeKey",split_path:1,move:2}}
+                    function universal:ability/restraint/cancelable {move:2}
+                    tag @s add universalAbility.Animating
+
+                    # specific
+                    function universal:attribute/grant {type:"minecraft:movement_speed",path:"ability:generic",strength:-0.25,operation:"add_multiplied_base"}
+                    function universal:attribute/grant {type:"minecraft:jump_strength",path:"ability:generic",strength:-1,operation:"add_multiplied_base"}
+                }
+            }
+
+            dir refreshments {
+                function root {
+                    execute if score @s universalAbility.MoveCooldown2 matches 1.. run function universal:error_messages/setup {id:1}
+                    execute if entity @s[tag=universalAbility.Animating] run function universal:error_messages/setup {id:2}
+                    function universal:error_messages/constant
+
+                    scoreboard players set @s universalAbility.HotbarSlot 2
+                    execute unless score @s universalError.FailReturn matches 1 run function ability:president/moves/2/refreshments/pass
+                    execute if score @s universalError.FailReturn matches 1 run function universal:error_messages/fail {move:2,name:"Refreshments"}
+                }
+
+                function pass {
+                    # setup
+                    function ability:president/moves/setup {arguments:{rig:"president",animation:"refreshments"}}
+
+                    # restraints
+                    function universal:ability/restraint/cooldown {arguments:{ability_name:"President",split_name:"Refreshments",split_path:2,move:2}}
+                    function universal:ability/restraint/cancelable {move:2}
+                    tag @s add universalAbility.Animating
+
+                    # specific
+                    function universal:attribute/grant {type:"minecraft:movement_speed",path:"ability:generic",strength:-0.25,operation:"add_multiplied_base"}
+                    function universal:attribute/grant {type:"minecraft:jump_strength",path:"ability:generic",strength:-1,operation:"add_multiplied_base"}
                 }
             }
         }
@@ -2193,7 +2258,7 @@ dir president {
                         forceload add ~ ~ ~2 ~2
                         fill ~ ~ ~ ~48 ~48 ~48 air
                         $execute as @e[x=-24,dx=48,y=0,dy=200,z=$(startZ),dz=48,type=#universal:dev_mob] run kill @s
-                        place template minecraft:default_president ~ ~ ~
+                        place template server:president/default_president ~ ~ ~
 
                         fill ~7 ~12 ~8 ~7 ~12 ~20 minecraft:spruce_button[facing=east]
                         fill ~8 ~12 ~7 ~21 ~12 ~7 minecraft:spruce_button[facing=south]
@@ -2872,6 +2937,49 @@ dir generate {
             versatility_rating_raw:5,\
             difficulty_rating_raw:3,\
             passive:[{"text":"B","italic":false,"color":"#7afff6"}],\
+            moveset:{\
+                slot1:{\
+                    move1:{\
+                        name:[{"text":"K","italic":false,"color":"#e6a800"},{"text":"i","italic":false,"color":"#db8600"},{"text":"d","italic":false,"color":"#cf6500"},{"text":"n","italic":false,"color":"#c44300"},{"text":"a","italic":false,"color":"#b82200"},{"text":"p","italic":false,"color":"#ad0000"}],\
+                        description:[[{"text":"Lunge","italic":false,"color":"#bdff42"},{"text":" forward ","italic":false,"color":"gray"},{"text":"pulling any entity","italic":false,"color":"#85a3ff"},{"text":" in your","italic":false,"color":"gray"}],[{"text":"path into your ","italic":false,"color":"gray"},{"text":"Pocket Dimension.","italic":false,"color":"#e2a3ff"},{"text":" Whilst","italic":false,"color":"gray"}],[{"text":"trapped,","italic":false,"color":"#ff4314"},{"text":" entities can be ","italic":false,"color":"gray"},{"text":"interacted","italic":false,"color":"#f589af"},{"text":" with","italic":false,"color":"gray"}],[{"text":"by using ","italic":false,"color":"gray"},{"text":"different","italic":false,"color":"#8fff93"},{"text":" moves.","italic":false,"color":"gray"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" Entity Kidnap Time: ","italic":false,"color":"gray"},{"text":"2.00m","italic":false,"color":"#20c200"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" Player Kidnap Time: ","italic":false,"color":"gray"},{"text":"18.00s","italic":false,"color":"#c20000"}]],\
+                        model:"minecraft:interactables/ability/president/moveset/kidnap",\
+                        cooldown:12,\
+                        cancelable:true\
+                    },\
+                    move2:{\
+                        name:[{"text":"Self","italic":false,"color":"#85daff"},{"text":"-","italic":false,"color":"gray"},{"text":"K","italic":false,"color":"#e6a800"},{"text":"i","italic":false,"color":"#db8600"},{"text":"d","italic":false,"color":"#cf6500"},{"text":"n","italic":false,"color":"#c44300"},{"text":"a","italic":false,"color":"#b82200"},{"text":"p","italic":false,"color":"#ad0000"}],\
+                        description:[[{"text":"T","italic":false,"color":"#ad8aff"},{"text":"ransport","italic":false,"color":"#ad8aff"},{"text":" into the ","italic":false,"color":"gray"},{"text":"Pocket Dimension","italic":false,"color":"#e2a3ff"}],[{"text":"following a ","italic":false,"color":"gray"},{"text":"windup","italic":false,"color":"#e8ce26"},{"text":" controlled by the","italic":false,"color":"gray"}],[{"text":"amount of ","italic":false,"color":"gray"},{"text":"kidnapped entities...","italic":false,"color":"#99e6ff"}],[{"text":"> Empty Room: ","italic":false,"color":"gray"},{"text":"2.50s","italic":false,"color":"#c20000"}],[{"text":"> Occupied Room: ","italic":false,"color":"gray"},{"text":"1.00s","italic":false,"color":"#20c200"}]],\
+                        model:"minecraft:interactables/ability/president/moveset/self_kidnap",\
+                        cooldown:30,\
+                        cancelable:true\
+                    }\
+                },\
+                slot2:{\
+                    move1:{\
+                        name:[{"text":"S","italic":false,"color":"#ff1a1a"},{"text":"h","italic":false,"color":"#ff4017"},{"text":"a","italic":false,"color":"#ff6715"},{"text":"k","italic":false,"color":"#ff8d12"},{"text":"e ","italic":false,"color":"#ffb30f"},{"text":"K","italic":false,"color":"#ffca14"},{"text":"e","italic":false,"color":"#ffe11a"},{"text":"y","italic":false,"color":"#fff81f"}],\
+                        description:[[{"text":"Damage","italic":false,"color":"#e60000"},{"text":" ","italic":false,"color":"#7ad7ff"},{"text":"anything that is ","italic":false,"color":"gray"},{"text":"currently","italic":false,"underlined":true,"color":"#b8f4ff"}],[{"text":"inside of the ","italic":false,"color":"gray"},{"text":"Pocket Dimension","italic":false,"color":"#e2a3ff"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" Damage: ","italic":false,"color":"gray"},{"text":"12hp","italic":false,"color":"#20c200"}]],\
+                        model:"minecraft:interactables/ability/president/moveset/shake_key",\
+                        cooldown:11,\
+                        cancelable:true\
+                    },\
+                    move2:{\
+                        name:[{"text":"R","italic":false,"color":"#9ec8ff"},{"text":"e","italic":false,"color":"#9ecdfb"},{"text":"f","italic":false,"color":"#9ed2f7"},{"text":"r","italic":false,"color":"#9ed7f4"},{"text":"e","italic":false,"color":"#9edcf0"},{"text":"s","italic":false,"color":"#9ee1ec"},{"text":"h","italic":false,"color":"#9ee6e8"},{"text":"m","italic":false,"color":"#9eebe4"},{"text":"e","italic":false,"color":"#9ef0e0"},{"text":"n","italic":false,"color":"#9ef5dd"},{"text":"t","italic":false,"color":"#9efad9"},{"text":"s","italic":false,"color":"#9effd5"}],\
+                        description:[[{"text":"Buff anything","italic":false,"color":"#7ad7ff"},{"text":" that is ","italic":false,"color":"gray"},{"text":"currently","italic":false,"underlined":true,"color":"#b8f4ff"}],[{"text":"inside of the ","italic":false,"color":"gray"},{"text":"Pocket Dimension","italic":false,"color":"#e2a3ff"}],[{"text":"> ","italic":false,"color":"#5c5c5c"},{"text":"Movement Speed: ","italic":false,"color":"gray"},{"text":"1.35x","italic":false,"color":"#20c200"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" Duration: ","italic":false,"color":"gray"},{"text":"25.00s","italic":false,"color":"#20c200"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" Heal: ","italic":false,"color":"gray"},{"text":"8hp","italic":false,"color":"#20c200"}],[{"text":">","italic":false,"color":"#5c5c5c"},{"text":" Buffs: ","italic":false,"color":"gray"},{"text":"Saturation II","italic":false,"color":"#ffc675"}]],\
+                        model:"minecraft:interactables/ability/president/moveset/refreshments",\
+                        cooldown:24,\
+                        cancelable:false\
+                    }\
+                },\
+                slot3:{\
+                    move1:{\
+                        name:[{"text":"???","italic":false,"color":"gray"}],\
+                        description:[[{"text":"idk yet ","italic":false,"color":"gray"}]],\
+                        model:"minecraft:interactables/ability/billy/moveset/snare",\
+                        cooldown:1,\
+                        cancelable:false\
+                    }\
+                }\
+            },\
             product:{\
                 ability:{\
                     type:"ability",\
